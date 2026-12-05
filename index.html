@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Push Pull Legs</title>
-<meta name="description" content="A three-day Push / Pull / Legs & Core training split with sets, reps and target muscles.">
-<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6-Month Lean Athletic Plan</title>
+<meta name="description" content="A six-month lean athletic training plan with a five-day gym split, cardio, measurements and a day-by-day tracker.">
+<meta name="theme-color" id="tc-light" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" id="tc-dark" content="#111214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316161a'/%3E%3Crect x='10' y='24' width='8' height='16' rx='2' fill='%23ff7a52'/%3E%3Crect x='46' y='24' width='8' height='16' rx='2' fill='%23ff7a52'/%3E%3Crect x='18' y='29' width='28' height='6' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,11 +20,23 @@
     --text: #16161a;
     --muted: #5e5e66;
     --line: #e6e4df;
-    --push: #e4572e;
-    --pull: #2f6fdb;
-    --legs: #1f9d6b;
+    --field: #8e8d94;
+    --mon: #e4572e;
+    --tue: #2f6fdb;
+    --wed: #1f9d6b;
+    --thu: #7a5ae0;
+    --fri: #b97800;
+    --off: #8a8a93;
+    --on-accent: #ffffff;
+    --series: #257de0;
+    --heat-1: #84b9f3;
+    --heat-2: #257de0;
+    --axis: #c2c2c2;
+    --good: #006c10;
+    --danger: #b3261e;
     --radius: 18px;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.05);
+    --accent: var(--text);
     color-scheme: light;
   }
 
@@ -33,9 +47,20 @@
       --text: #f1f1f3;
       --muted: #a0a0aa;
       --line: #2a2b30;
-      --push: #ff7a52;
-      --pull: #6a9bff;
-      --legs: #3fcf94;
+      --field: #6f7079;
+      --mon: #ee6a42;
+      --tue: #5a8df5;
+      --wed: #2fb880;
+      --thu: #957bf2;
+      --fri: #c98c12;
+      --off: #7d7e88;
+      --on-accent: #111214;
+      --series: #338ced;
+      --heat-1: #1757ac;
+      --heat-2: #338ced;
+      --axis: #474747;
+      --good: #53c556;
+      --danger: #ff8a80;
       --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
       color-scheme: dark;
     }
@@ -47,33 +72,92 @@
     --text: #f1f1f3;
     --muted: #a0a0aa;
     --line: #2a2b30;
-    --push: #ff7a52;
-    --pull: #6a9bff;
-    --legs: #3fcf94;
+    --field: #6f7079;
+    --mon: #ee6a42;
+    --tue: #5a8df5;
+    --wed: #2fb880;
+    --thu: #957bf2;
+    --fri: #c98c12;
+    --off: #7d7e88;
+    --on-accent: #111214;
+    --series: #338ced;
+    --heat-1: #1757ac;
+    --heat-2: #338ced;
+    --axis: #474747;
+    --good: #53c556;
+    --danger: #ff8a80;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
     color-scheme: dark;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; }
 
   body {
     margin: 0;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
     background: var(--bg);
     color: var(--text);
     font: 400 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
+  button, input, select { font: inherit; color: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
+
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
   .wrap {
+    display: grid;
+    gap: 16px;
     max-width: 760px;
     margin: 0 auto;
     padding: 0 16px;
   }
 
-  /* Hero */
-  .hero { padding: 56px 0 28px; }
+  .wrap > * { min-width: 0; }
+  .wrap:focus { outline: none; }
+
+  .mon { --accent: var(--mon); }
+  .tue { --accent: var(--tue); }
+  .wed { --accent: var(--wed); }
+  .thu { --accent: var(--thu); }
+  .fri { --accent: var(--fri); }
+  .sat, .sun { --accent: var(--off); }
+
+  .skip {
+    position: absolute;
+    left: 8px;
+    top: -60px;
+    z-index: 60;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--text);
+    color: var(--bg);
+    text-decoration: none;
+  }
+
+  .skip:focus { top: 8px; }
+
+  /* Type */
+  h1, h2 {
+    font-family: "Barlow Condensed", Impact, sans-serif;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  h1 { font-size: clamp(48px, 13vw, 84px); font-weight: 800; line-height: 0.95; }
+  h1 .hl { color: var(--mon); }
+  h1.page-title { font-size: clamp(40px, 10vw, 60px); }
+
+  h2 { font-size: 26px; font-weight: 700; line-height: 1.05; }
+  h2.big { font-size: clamp(34px, 8vw, 48px); font-weight: 800; line-height: 0.95; }
+
+  h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+
+  p { margin: 0; }
 
   .eyebrow {
     margin: 0 0 8px;
@@ -84,151 +168,121 @@
     color: var(--muted);
   }
 
-  h1, h2 {
-    font-family: "Barlow Condensed", Impact, sans-serif;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    line-height: 0.95;
-    margin: 0;
-    text-transform: uppercase;
+  .note { margin-top: 6px; color: var(--muted); font-size: 15px; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  /* Tabs */
+  .tabs {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 30;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
-  h1 { font-size: clamp(48px, 12vw, 88px); }
-
-  h1 .dot { color: var(--muted); opacity: 0.5; }
-  h1 .p1 { color: var(--push); }
-  h1 .p2 { color: var(--pull); }
-  h1 .p3 { color: var(--legs); }
-
-  .lede {
-    max-width: 52ch;
-    margin: 16px 0 0;
-    color: var(--muted);
-    font-size: 17px;
-  }
-
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .stats li { font-size: 14px; color: var(--muted); }
-
-  .stats b {
-    display: block;
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--text);
-  }
-
-  /* Day nav */
-  .day-nav {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    padding: 12px 0;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  .day-nav ul {
+  .tabs ul {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 0;
-    padding: 0;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 8px;
     list-style: none;
   }
 
-  .day-nav a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 8px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 14px;
+  .tabs button {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 9px 4px 9px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 12px;
     font-weight: 600;
-    text-decoration: none;
-    transition: border-color 0.15s;
+    cursor: pointer;
   }
 
-  .day-nav a:hover { border-color: var(--accent); }
+  .tabs svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
-  .day-nav a::before {
+  .tabs button[aria-current="page"] { color: var(--text); }
+
+  .tabs button[aria-current="page"]::before {
     content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
+    position: absolute;
+    top: -1px;
+    left: 28%;
+    right: 28%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--text);
   }
 
-  /* Day card */
-  .day {
-    margin: 20px 0 28px;
-    padding: 28px 24px 20px;
+  /* Hero */
+  .hero { padding: 40px 0 4px; }
+
+  .lede { margin-top: 14px; color: var(--muted); font-size: 17px; }
+  .lede strong { color: var(--text); font-weight: 600; }
+
+  .hero .bar { margin: 14px 0 8px; }
+  .hero .bar span { background: var(--mon); }
+  .hero-meta { font-size: 13px; color: var(--muted); }
+
+  .page-head { padding: 32px 0 4px; }
+
+  /* Cards */
+  .card, .day {
+    padding: 22px 20px 18px;
     border: 1px solid var(--line);
-    border-top: 4px solid var(--accent);
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow);
-    scroll-margin-top: 72px;
+    scroll-margin-top: 76px;
   }
 
-  .push { --accent: var(--push); }
-  .pull { --accent: var(--pull); }
-  .legs { --accent: var(--legs); }
+  .day { border-top: 4px solid var(--accent); padding-top: 24px; }
 
-  .day-head {
+  .card-head, .day-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
   }
 
-  .day-tag {
+  .daywrap { display: grid; gap: 16px; }
+  .daywrap > * { min-width: 0; }
+
+  .day-tag, .pill {
     display: inline-block;
-    margin-bottom: 8px;
     padding: 3px 10px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--text);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  h2 { font-size: clamp(36px, 8vw, 52px); }
+  .day-tag { margin-bottom: 8px; }
+  .pill { border: 0; white-space: nowrap; }
+  .pill-btn { background: var(--text); color: var(--bg); cursor: pointer; }
 
-  .muscles {
-    margin: 6px 0 0;
-    font-weight: 600;
-    color: var(--accent);
-  }
+  .focus { margin-top: 12px; color: var(--muted); max-width: 56ch; }
 
-  .focus {
-    margin: 12px 0 0;
-    color: var(--muted);
-    max-width: 56ch;
-  }
-
-  .progress {
-    flex-shrink: 0;
-    text-align: right;
-    font-size: 13px;
-    color: var(--muted);
-  }
+  .progress { flex-shrink: 0; text-align: right; font-size: 13px; color: var(--muted); }
 
   .progress-count {
     display: block;
@@ -241,7 +295,7 @@
 
   .bar {
     height: 4px;
-    margin: 20px 0 8px;
+    margin: 18px 0 6px;
     border-radius: 4px;
     background: var(--line);
     overflow: hidden;
@@ -251,102 +305,254 @@
     display: block;
     width: 0;
     height: 100%;
+    border-radius: 4px;
     background: var(--accent);
-    transition: width 0.3s ease;
   }
 
-  /* Exercise list */
+  /* Tick rows */
   .exercises {
-    margin: 0;
+    margin: 6px 0 0;
     padding: 0;
     list-style: none;
     counter-reset: ex;
   }
 
   .ex { counter-increment: ex; }
-
   .ex + .ex { border-top: 1px solid var(--line); }
 
-  .ex label {
+  .ex label, .ex-link {
     display: grid;
     grid-template-columns: 32px 1fr auto;
     align-items: center;
     gap: 14px;
-    padding: 16px 4px;
+    width: 100%;
+    padding: 14px 4px;
+    border: 0;
+    background: none;
+    text-align: left;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .ex input {
+  .ex input, .tick input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
   }
 
   .check {
-    position: relative;
     display: grid;
     place-items: center;
     width: 32px;
     height: 32px;
-    border: 2px solid var(--line);
+    border: 2px solid var(--field);
     border-radius: 50%;
     font-family: "Barlow Condensed", sans-serif;
     font-size: 16px;
     font-weight: 700;
     color: var(--muted);
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    transition: background 0.15s, border-color 0.15s;
   }
 
   .check::before { content: counter(ex); }
+  .plain .check::before, .tick .check::before { content: ""; }
 
-  .ex label:hover .check { border-color: var(--accent); }
+  label:hover .check, .ex-link:hover .check { border-color: var(--accent); }
 
-  .ex input:focus-visible + .check {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  input:focus-visible + .check { outline: 2px solid var(--text); outline-offset: 2px; }
 
-  .ex input:checked + .check {
+  input:checked + .check, .check.is-on {
     border-color: var(--accent);
     background: var(--accent);
-    color: #fff;
   }
 
-  .ex input:checked + .check::before {
+  input:checked + .check::before, .check.is-on::before {
     content: "";
     width: 10px;
     height: 6px;
-    border: solid #fff;
+    border: solid var(--on-accent);
     border-width: 0 0 2.5px 2.5px;
     transform: translateY(-2px) rotate(-45deg);
   }
 
   .ex-main { min-width: 0; }
-
-  .ex-name {
-    display: block;
-    font-weight: 600;
-    transition: opacity 0.15s;
-  }
-
-  .ex-alt {
-    font-weight: 400;
-    color: var(--muted);
-  }
-
-  .ex-target {
-    display: block;
-    margin-top: 2px;
-    font-size: 14px;
-    color: var(--muted);
-  }
+  .ex-name { display: block; font-weight: 600; }
+  .ex-target { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+  .ex-right { font-size: 14px; font-weight: 600; white-space: nowrap; }
 
   .ex input:checked ~ .ex-main .ex-name {
-    opacity: 0.45;
+    opacity: 0.5;
     text-decoration: line-through;
     text-decoration-color: var(--accent);
   }
+
+  /* Buttons and fields */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--field);
+    border-radius: 999px;
+    background: transparent;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .btn:hover { border-color: var(--text); }
+  .btn-primary { border-color: var(--text); background: var(--text); color: var(--bg); }
+  .btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 55%, transparent); }
+  .btn-block { width: 100%; margin-top: 12px; }
+
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 14px; }
+  .grow { flex: 1 1 180px; }
+
+  .field { display: grid; gap: 4px; min-width: 0; }
+  .field > span:first-child { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+  .field input, .field select, .num-field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--field);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 16px;
+  }
+
+  .num-field { position: relative; display: block; min-width: 0; }
+
+  .num-field input {
+    padding: 0 40px 0 10px;
+    font-size: 17px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .num-field input::placeholder { color: var(--muted); font-size: 15px; font-weight: 400; opacity: 0.75; }
+  .num-field input[aria-invalid="true"] { border-color: var(--danger); }
+
+  .num-field > span {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .form-grid .wide { grid-column: 1 / -1; }
+  .form-error { min-height: 0; margin-top: 10px; color: var(--danger); font-size: 14px; font-weight: 500; }
+  .form-error:empty { display: none; }
+
+  .checkline { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .checkline input { width: 20px; height: 20px; accent-color: var(--text); }
+
+  /* Date bar */
+  .datebar { display: grid; gap: 10px; }
+
+  .datebar-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; }
+
+  .datebar-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 10px;
+    text-align: center;
+  }
+
+  .datebar-label strong { font-weight: 600; }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .icon-btn:hover { border-color: var(--text); }
+
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+
+  .wd {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 8px 0 9px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 14px;
+    background: var(--surface);
+    cursor: pointer;
+  }
+
+  .wd-name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .wd-num { font: 700 22px/1 "Barlow Condensed", sans-serif; }
+
+  .wd-dot {
+    width: 10px;
+    height: 10px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+  }
+
+  .wd-dot.part { border-color: var(--accent); }
+  .wd-dot.done { border-color: var(--accent); background: var(--accent); }
+
+  .wd.is-today .wd-name { color: var(--text); }
+  .wd.is-today .wd-num { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .wd.is-sel { border-color: var(--text); border-top-color: var(--accent); box-shadow: 0 0 0 1px var(--text); }
+
+  /* Stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .tile {
+    padding: 14px 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .tile-label { font-size: 13px; color: var(--muted); }
+  .tile-value { font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  .tile-value small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .tile-sub { font-size: 13px; color: var(--muted); }
+  .tile-sub.good { color: var(--good); font-weight: 500; }
+
+  /* Workout */
+  .xlist { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: ex; }
+
+  .xc {
+    counter-increment: ex;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .xc-head { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: start; }
+  .xc-meta { margin-top: 2px; font-size: 13px; color: var(--muted); }
 
   .dose {
     text-align: right;
@@ -368,238 +574,1866 @@
     color: var(--muted);
   }
 
-  .dose .x { color: var(--accent); margin: 0 2px; }
+  .dose .x { margin: 0 2px; color: var(--muted); }
 
-  .reset {
-    display: block;
-    margin: 8px 0 0 auto;
-    padding: 6px 12px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: transparent;
+  .cue {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    font-size: 14px;
+  }
+
+  .cue b { font-weight: 600; }
+
+  .sets { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+
+  .set {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .set.one { grid-template-columns: 36px minmax(0, 1fr) 44px; }
+  .set-n { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .set.is-done .num-field input { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+
+  .tick { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+
+  /* Lists and tables */
+  .list { margin: 10px 0 0; padding-left: 20px; }
+  .list li { padding: 3px 0; }
+  .list li::marker { color: var(--muted); }
+
+  .tbl-wrap { margin-top: 10px; overflow-x: auto; }
+
+  .tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tbl th, .tbl td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .tbl thead th { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .tbl tbody th { font-weight: 600; }
+  .tbl tr:last-child > * { border-bottom: 0; }
+  .tbl th:first-child, .tbl td:first-child { padding-left: 0; }
+  .tbl th:last-child, .tbl td:last-child { padding-right: 0; }
+  .tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbl .is-now th { box-shadow: inset 3px 0 0 var(--accent); padding-left: 10px; }
+  .tbl .sub { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+
+  .compact .tbl { font-size: 14px; }
+  .compact .tbl th, .compact .tbl td { padding: 8px 4px; vertical-align: middle; }
+  .compact .tbl thead th { letter-spacing: 0; text-transform: none; }
+  .compact .tbl th:first-child { padding-left: 0; }
+  .compact .tbl td:last-child { padding-right: 0; }
+
+  .del-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    border: 0;
+    border-radius: 50%;
+    background: none;
     color: var(--muted);
-    font: 500 13px Inter, sans-serif;
+    font-size: 15px;
     cursor: pointer;
   }
 
-  .reset:hover { color: var(--text); border-color: var(--muted); }
+  .del-btn:hover { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); }
 
-  footer {
-    padding: 8px 0 56px;
-    font-size: 14px;
+  .link-btn {
+    padding: 4px 0;
+    border: 0;
+    background: none;
     color: var(--muted);
-    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
   }
 
-  @media (max-width: 480px) {
-    .hero { padding-top: 40px; }
-    .day { padding: 22px 16px 16px; }
-    .ex label { grid-template-columns: 28px 1fr auto; gap: 12px; }
-    .check { width: 28px; height: 28px; font-size: 14px; }
-    .dose { font-size: 19px; }
-    .day-nav a { font-size: 13px; }
+  .link-btn:hover { color: var(--text); }
+
+  .status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .status::before { content: ""; width: 8px; height: 8px; border: 2px solid var(--muted); border-radius: 50%; }
+  .status.due { font-weight: 600; }
+  .status.due::before { border-color: var(--text); background: var(--text); }
+
+  .kv { display: grid; grid-template-columns: minmax(110px, auto) 1fr; margin: 10px 0 0; }
+  .kv dt, .kv dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .kv dt { padding-right: 16px; color: var(--muted); font-size: 14px; }
+  .kv dd { font-weight: 500; }
+  .kv dt:nth-last-of-type(1), .kv dd:nth-last-of-type(1) { border-bottom: 0; }
+
+  .callout {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+  }
+
+  .callout strong { display: block; font-weight: 600; }
+  .callout span { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; }
+
+  .more { margin-top: 12px; border-top: 1px solid var(--line); }
+  .more summary { padding: 12px 0 4px; font-weight: 600; font-size: 15px; cursor: pointer; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chip {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .chip:hover { border-color: var(--text); }
+
+  .section-title { margin-top: 12px; }
+
+  .months { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .month-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .month.is-now { border-color: var(--text); }
+
+  .commit { font-family: "Barlow Condensed", sans-serif; font-size: 32px; font-weight: 800; line-height: 1; text-transform: uppercase; margin: 14px 0; }
+
+  .seg { display: inline-grid; grid-auto-flow: column; margin: 0; padding: 3px; border: 1px solid var(--field); border-radius: 999px; }
+  .seg label { cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: block; min-width: 64px; padding: 8px 14px; border-radius: 999px; text-align: center; font-size: 14px; font-weight: 600; }
+  .seg input:checked + span { background: var(--text); color: var(--bg); }
+  .seg input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  .setting { padding: 16px 0; border-top: 1px solid var(--line); }
+  .setting:first-of-type { margin-top: 12px; }
+  .setting h3 { margin-bottom: 4px; }
+
+  /* Charts */
+  .chart { position: relative; margin-top: 12px; touch-action: pan-y; border-radius: 8px; }
+  .chart svg { display: block; overflow: visible; }
+  .grid-line { stroke: var(--line); stroke-width: 1; }
+  .axis-line { stroke: var(--axis); stroke-width: 1; }
+  .tick-text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .series-line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .series-dot { fill: var(--series); stroke: var(--surface); stroke-width: 2; }
+  .band { fill: var(--text); opacity: 0.07; }
+  .band-label { fill: var(--muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .end-label { fill: var(--text); font-size: 13px; font-weight: 600; }
+  .cross { stroke: var(--axis); stroke-width: 1; }
+
+  .empty { margin-top: 12px; padding: 22px 16px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; font-size: 15px; }
+
+  .tip {
+    position: fixed;
+    z-index: 50;
+    max-width: 240px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 13px;
+    line-height: 1.35;
+    pointer-events: none;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+  }
+
+  .tip[hidden] { display: none; }
+  .tip strong { display: block; font-size: 15px; font-weight: 600; }
+  .tip span { display: block; opacity: 0.8; }
+
+  .heat-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; margin-top: 14px; }
+  .heat-days { display: grid; grid-template-rows: repeat(7, 1fr); gap: 2px; font-size: 10px; line-height: 1; color: var(--muted); }
+  .heat-days span { display: grid; align-items: center; }
+  .heat { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
+
+  .hc { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: var(--line); }
+  .hc.l1 { background: var(--heat-1); }
+  .hc.l2 { background: var(--heat-2); }
+  .hc.future { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+  .hc.out { visibility: hidden; }
+  .hc:hover, .hc:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+
+  .heat-axis { display: flex; justify-content: space-between; margin: 6px 0 0 20px; font-size: 12px; color: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--line); }
+  .legend .l1 { background: var(--heat-1); }
+  .legend .l2 { background: var(--heat-2); }
+  .legend .future { background: transparent; box-shadow: inset 0 0 0 1px var(--field); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    z-index: 55;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+
+  .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  footer.foot { padding: 12px 0 8px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  @media (min-width: 720px) {
+    body { padding-bottom: 56px; }
+
+    .tabs { position: sticky; inset: 0 auto auto; top: 0; padding: 10px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); }
+    .tabs ul { gap: 8px; padding: 0; }
+
+    .tabs button {
+      grid-auto-flow: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 14px;
+    }
+
+    .tabs svg { width: 20px; height: 20px; }
+    .tabs button[aria-current="page"] { border-color: var(--text); background: var(--text); color: var(--bg); }
+    .tabs button[aria-current="page"]::before { display: none; }
+
+    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card, .day { padding: 26px 24px 20px; }
+    .xc { padding: 20px 24px; }
+    .set { grid-template-columns: 56px minmax(0, 200px) minmax(0, 200px) 44px; }
+    .set.one { grid-template-columns: 56px minmax(0, 200px) 44px; }
+    .toast { bottom: 28px; }
+  }
+
+  @media (max-width: 380px) {
+    .wrap { padding: 0 12px; }
+    .card, .day { padding: 20px 16px 16px; }
+    .xc { padding: 14px 12px; }
+    .tiles.three .tile { padding: 12px 10px 10px; }
+    .tile-value { font-size: 22px; }
+  }
+
+  @media (max-width: 340px) {
+    .num-field > span { display: none; }
+    .num-field input { padding-right: 10px; }
+    .tbl td.num:has(.status), .status { white-space: normal; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
   }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <p class="eyebrow">3-Day Training Split</p>
-      <h1><span class="p1">Push</span><span class="dot"> · </span><span class="p2">Pull</span><span class="dot"> · </span><span class="p3">Legs</span></h1>
-      <p class="lede">Three focused sessions that train every major muscle group while giving each one a full break before you hit it again.</p>
-      <ul class="stats">
-        <li><b>3</b>days</li>
-        <li><b>15</b>exercises</li>
-        <li><b>45</b>working sets</li>
-      </ul>
-    </header>
+  <a class="skip" href="#view">Skip to content</a>
 
-    <nav class="day-nav" aria-label="Workout days">
-      <ul>
-        <li class="push"><a href="#push">Day 1 · Push</a></li>
-        <li class="pull"><a href="#pull">Day 2 · Pull</a></li>
-        <li class="legs"><a href="#legs">Day 3 · Legs</a></li>
-      </ul>
-    </nav>
+  <nav class="tabs" aria-label="Sections">
+    <ul>
+      <li><button type="button" data-tab="today" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/><path d="M8.5 15.5l2.3 2.2 4.7-4.7"/></svg>
+        <span>Today</span></button></li>
+      <li><button type="button" data-tab="workout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>
+        <span>Workout</span></button></li>
+      <li><button type="button" data-tab="progress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5v15h16"/><path d="M7.5 15l3.5-4.2 3 2.6L19 8"/></svg>
+        <span>Progress</span></button></li>
+      <li><button type="button" data-tab="plan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>
+        <span>Plan</span></button></li>
+    </ul>
+  </nav>
 
-    <section class="day push" id="push" data-day="push">
-      <div class="day-head">
-        <div>
-          <span class="day-tag">Day 1</span>
-          <h2>Push</h2>
-          <p class="muscles">Chest · Shoulders · Triceps</p>
-        </div>
-        <div class="progress"><span class="progress-count">0/5</span>done</div>
-      </div>
-      <p class="focus">Pushing movements that target the front of the upper body.</p>
-      <div class="bar"><span></span></div>
-      <ol class="exercises">
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Incline Dumbbell Press</span><span class="ex-target">Upper chest</span></span>
-          <span class="dose">3<span class="x">×</span>8–12<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Overhead Dumbbell Shoulder Press</span><span class="ex-target">Front &amp; side shoulders</span></span>
-          <span class="dose">3<span class="x">×</span>10–12<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Chest Flyes <span class="ex-alt">or Push-ups</span></span><span class="ex-target">Mid chest</span></span>
-          <span class="dose">3<span class="x">×</span>12–15<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Dumbbell Lateral Raises</span><span class="ex-target">Side delts, for shoulder width</span></span>
-          <span class="dose">3<span class="x">×</span>12–15<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Triceps Rope Pushdowns <span class="ex-alt">or Overhead Dumbbell Extension</span></span><span class="ex-target">Triceps</span></span>
-          <span class="dose">3<span class="x">×</span>10–12<small>sets × reps</small></span>
-        </label></li>
-      </ol>
-      <button class="reset" type="button">Reset day</button>
-    </section>
+  <main class="wrap" id="view" tabindex="-1"></main>
 
-    <section class="day pull" id="pull" data-day="pull">
-      <div class="day-head">
-        <div>
-          <span class="day-tag">Day 2</span>
-          <h2>Pull</h2>
-          <p class="muscles">Back · Biceps · Rear Delts</p>
-        </div>
-        <div class="progress"><span class="progress-count">0/5</span>done</div>
-      </div>
-      <p class="focus">Pulling movements that build posture, back width and upper-body stability.</p>
-      <div class="bar"><span></span></div>
-      <ol class="exercises">
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Lat Pulldowns <span class="ex-alt">or Pull-ups</span></span><span class="ex-target">Lats &amp; upper back</span></span>
-          <span class="dose">3<span class="x">×</span>8–12<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Bent-Over Dumbbell <span class="ex-alt">or</span> Barbell Rows</span><span class="ex-target">Mid back thickness</span></span>
-          <span class="dose">3<span class="x">×</span>8–12<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Face Pulls <span class="ex-alt">or Rear Delt Flyes</span></span><span class="ex-target">Rear shoulders &amp; upper-back posture</span></span>
-          <span class="dose">3<span class="x">×</span>12–15<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Incline Dumbbell Biceps Curls</span><span class="ex-target">Biceps</span></span>
-          <span class="dose">3<span class="x">×</span>10–12<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Hammer Curls</span><span class="ex-target">Forearms &amp; side biceps</span></span>
-          <span class="dose">3<span class="x">×</span>10–12<small>sets × reps</small></span>
-        </label></li>
-      </ol>
-      <button class="reset" type="button">Reset day</button>
-    </section>
+  <div class="tip" id="tip" role="status" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <section class="day legs" id="legs" data-day="legs">
-      <div class="day-head">
-        <div>
-          <span class="day-tag">Day 3</span>
-          <h2>Legs &amp; Core</h2>
-          <p class="muscles">Quads · Hamstrings · Glutes · Abs</p>
-        </div>
-        <div class="progress"><span class="progress-count">0/5</span>done</div>
-      </div>
-      <p class="focus">Lower-body strength and core stability, giving your upper body a full break.</p>
-      <div class="bar"><span></span></div>
-      <ol class="exercises">
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Goblet Squats <span class="ex-alt">or Barbell Back Squats</span></span><span class="ex-target">Quads &amp; glutes</span></span>
-          <span class="dose">3<span class="x">×</span>8–10<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Dumbbell Romanian Deadlifts</span><span class="ex-target">Hamstrings &amp; glutes</span></span>
-          <span class="dose">3<span class="x">×</span>10–12<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Walking Lunges <span class="ex-alt">or Bulgarian Split Squats</span></span><span class="ex-target">Single-leg strength &amp; stability</span></span>
-          <span class="dose">3<span class="x">×</span>10–12<small>reps per leg</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Standing Calf Raises</span><span class="ex-target">Calves</span></span>
-          <span class="dose">3<span class="x">×</span>15<small>sets × reps</small></span>
-        </label></li>
-        <li class="ex"><label>
-          <input type="checkbox"><span class="check"></span>
-          <span class="ex-main"><span class="ex-name">Hanging Leg Raises <span class="ex-alt">or Cable Woodchoppers</span></span><span class="ex-target">Core &amp; obliques</span></span>
-          <span class="dose">3<span class="x">×</span>12–15<small>sets × reps</small></span>
-        </label></li>
-      </ol>
-      <button class="reset" type="button">Reset day</button>
-    </section>
-
-    <footer>Tap an exercise to tick it off. Progress is saved on this device.</footer>
-  </main>
+  <noscript><p style="max-width:760px;margin:40px auto;padding:0 16px">This tracker needs JavaScript to show the plan and save your progress.</p></noscript>
 
 <script>
-  const STORAGE_KEY = 'ppl-progress'
+(() => {
+  'use strict'
 
-  function loadProgress() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}
-    } catch {
-      return {}
+  /* ------------------------------------------------------------------
+     Plan content. Everything shown on the page comes from this object,
+     so changing the programme means editing it here and nowhere else.
+     ------------------------------------------------------------------ */
+
+  // E(id, name, sets, lowest reps, highest reps, larger exercise?, unit)
+  const E = (id, name, sets, lo, hi, big = false, unit = 'reps') => ({ id, name, sets, lo, hi, big, unit })
+
+  const PLAN = {
+    title: '6-Month Lean Athletic Body Transformation Plan',
+    profile: [
+      ['Age', '32 years'],
+      ['Sex', 'Male'],
+      ['Height', '165 cm (5 ft 5 in)'],
+      ['Weight', '74 kg'],
+      ['Waist', '85–90 cm'],
+      ['Main concern', 'Lower belly and waist fat'],
+      ['Chest', 'Normal'],
+      ['Gym frequency', '5 days per week'],
+      ['Cardio ability', '15 minutes at 8–9 km/h'],
+      ['Preferred physique', 'Lean athletic, defined muscles and flatter stomach'],
+    ],
+    objectives: [
+      'Reduce overall body fat, particularly around the waist.',
+      'Build a stronger, more defined chest.',
+      'Develop broader shoulders.',
+      'Build a wider back and stronger arms.',
+      'Develop muscular legs.',
+      'Strengthen abdominal muscles.',
+      'Improve cardiovascular fitness.',
+    ],
+    weight: { start: 74, lo: 67, hi: 69 },
+    targetNote: 'This is a flexible target, not a requirement. Waist reduction, muscle development and strength improvements are more important than scale weight alone.',
+    structure: [
+      ['Treadmill jogging', '15 minutes'],
+      ['Dynamic warm-up', '2–3 minutes'],
+      ['Weight training', '40–50 minutes'],
+      ['Incline walking', '10 minutes if comfortable'],
+      ['Stretching', '3–5 minutes'],
+    ],
+    treadmill: [
+      ['3 minutes', '5 km/h'],
+      ['10 minutes', '8–9 km/h'],
+      ['2 minutes', '5 km/h'],
+    ],
+    treadmillNotes: [
+      'Keep the treadmill flat initially.',
+      'On leg days, reduce jogging to 5–10 minutes if it affects your strength or recovery.',
+    ],
+    days: [
+      {
+        key: 'mon', name: 'Monday', short: 'Mon', type: 'gym', title: 'Chest + Triceps',
+        focus: 'Chest development and stronger, defined triceps.',
+        cardio: '15-minute treadmill + optional 10-minute incline walk',
+        exercises: [
+          E('chest-press', 'Chest press machine', 3, 10, 12, true),
+          E('incline-press-machine', 'Incline chest press machine', 3, 10, 12, true),
+          E('pec-deck', 'Pec deck fly', 3, 12, 15),
+          E('cable-fly', 'Cable chest fly', 2, 12, 15),
+          E('rope-pushdown', 'Triceps rope pushdown', 3, 12, 12),
+          E('overhead-ext', 'Overhead cable extension', 2, 12, 12),
+        ],
+      },
+      {
+        key: 'tue', name: 'Tuesday', short: 'Tue', type: 'gym', title: 'Back + Biceps',
+        focus: 'Wider back, improved posture and stronger arms.',
+        cardio: '15-minute treadmill + optional 10-minute incline walk',
+        exercises: [
+          E('lat-pulldown', 'Lat pulldown', 3, 10, 12, true),
+          E('cable-row', 'Seated cable row', 3, 10, 12, true),
+          E('chest-row', 'Chest-supported row', 2, 12, 12, true),
+          E('straight-arm', 'Straight-arm pulldown', 2, 15, 15),
+          E('biceps-machine', 'Biceps curl machine', 3, 12, 12),
+          E('hammer', 'Hammer curls', 2, 12, 12),
+        ],
+      },
+      {
+        key: 'wed', name: 'Wednesday', short: 'Wed', type: 'gym', title: 'Legs + Abs', leg: true,
+        focus: 'Strong legs, core stability and abdominal strength.',
+        cardio: '5–10-minute easy warm-up + optional easy walking',
+        exercises: [
+          E('leg-press', 'Leg press', 3, 10, 12, true),
+          E('leg-ext', 'Leg extension', 3, 12, 12),
+          E('seated-curl', 'Seated leg curl', 3, 12, 12),
+          E('abductor', 'Hip abductor machine', 2, 15, 15),
+          E('calf', 'Calf raises', 3, 15, 15),
+          E('crunch-machine', 'Abdominal crunch machine', 3, 15, 15),
+          E('plank', 'Plank', 3, 30, 45, false, 'sec'),
+        ],
+      },
+      {
+        key: 'thu', name: 'Thursday', short: 'Thu', type: 'gym', title: 'Shoulders + Chest',
+        focus: 'Broader shoulders, upper chest and athletic V-shaped appearance.',
+        cardio: '15-minute treadmill + optional 10-minute incline walk',
+        exercises: [
+          E('shoulder-press', 'Shoulder press machine', 3, 10, 12, true),
+          E('lateral-raise', 'Lateral raise machine', 3, 12, 15),
+          E('reverse-pec', 'Reverse pec deck', 3, 12, 15),
+          E('incline-press', 'Incline chest press', 3, 10, 12, true),
+          E('pec-deck', 'Pec deck fly', 2, 15, 15),
+        ],
+      },
+      {
+        key: 'fri', name: 'Friday', short: 'Fri', type: 'gym', title: 'Legs + Arms + Abs', leg: true,
+        focus: 'Balanced lower-body development, arms and core.',
+        cardio: '5–10-minute easy warm-up + optional easy walking',
+        exercises: [
+          E('hack-squat', 'Hack squat or leg press', 3, 10, 12, true),
+          E('lying-curl', 'Lying leg curl', 3, 12, 12),
+          E('leg-ext', 'Leg extension', 2, 12, 12),
+          E('calf', 'Calf raises', 3, 15, 15),
+          E('cable-curl', 'Cable biceps curls', 2, 12, 12),
+          E('triceps-pushdown', 'Triceps pushdown', 2, 12, 12),
+          E('crunch', 'Abdominal crunch', 3, 15, 15),
+          E('plank', 'Plank', 2, 30, 45, false, 'sec'),
+        ],
+      },
+      {
+        key: 'sat', name: 'Saturday', short: 'Sat', type: 'recovery', title: 'Active recovery / Walking',
+        cardio: '30–40 minutes brisk walking or cycling', exercises: [],
+      },
+      {
+        key: 'sun', name: 'Sunday', short: 'Sun', type: 'rest', title: 'Complete Rest',
+        cardio: 'Rest', exercises: [],
+      },
+    ],
+    rules: [
+      'Rest 90–120 seconds between larger exercises.',
+      'Rest 60–90 seconds between isolation exercises.',
+      'Use controlled movements.',
+      'Keep 1–3 repetitions in reserve on most sets.',
+      'Increase weight gradually when you can complete all prescribed repetitions with good form.',
+      'Never sacrifice technique to lift heavier weights.',
+      'Start with manageable weights and learn the machines properly.',
+    ],
+    cardioGuidelines: [
+      'Maintain your comfortable 8–9 km/h jogging pace.',
+      'Don’t chase speed increases.',
+      'Gradually introduce incline walking at 2–4%.',
+      'Reduce cardio if it negatively affects your leg workouts.',
+      'Aim for 8,000–10,000 daily steps.',
+    ],
+    months: [
+      { name: 'Foundation', items: ['Establish the five-day routine.', 'Learn correct machine techniques.', 'Start tracking weights and repetitions.', 'Establish consistent nutrition.', 'Build recovery habits.'] },
+      { name: 'Strength Development', items: ['Gradually increase machine resistance.', 'Improve repetitions and technique.', 'Maintain daily protein intake.', 'Continue consistent cardio.'] },
+      { name: 'Fat-Loss Progress', items: ['Check waist measurements.', 'Review average body weight.', 'Adjust calories if necessary.', 'Maintain strength training.'] },
+      { name: 'Muscle Development', items: ['Prioritise chest, shoulders and back.', 'Continue progressive overload.', 'Maintain balanced leg training.', 'Monitor recovery.'] },
+      { name: 'Muscle Definition', items: ['Maintain a moderate calorie deficit if needed.', 'Continue resistance training.', 'Keep protein intake high.', 'Monitor waist reduction.'] },
+      { name: 'Transformation Assessment', items: ['Compare starting and current photographs.', 'Compare waist measurements.', 'Review strength improvements.', 'Evaluate body weight and energy.', 'Plan the next training phase.'] },
+    ],
+    overload: {
+      intro: 'Example: Chest press machine.',
+      rows: [['Week 1', '30 kg', '10'], ['Week 2', '30 kg', '11'], ['Week 3', '30 kg', '12'], ['Week 4', '32.5 kg', '10']],
+      notes: [
+        'Increase resistance only when all sets can be completed with proper technique.',
+        'The objective is gradual strength improvement, not lifting the heaviest possible weight.',
+      ],
+    },
+    trackingIntro: 'Measure your progress consistently.',
+    habits: [
+      { id: 'workout', label: 'Complete planned workout.' },
+      { id: 'steps', label: 'Walk 8,000–10,000 steps.' },
+      { id: 'water', label: 'Drink sufficient water.' },
+      { id: 'sleep', label: 'Sleep 7–9 hours.' },
+    ],
+    bellyRules: [
+      'Abdominal exercises strengthen the core but do not selectively burn belly fat.',
+      'Overall calorie balance is essential for reducing abdominal fat.',
+      'Maintain resistance training to preserve and build muscle.',
+      'Eat sufficient protein.',
+      'Maintain consistent daily movement.',
+      'Avoid crash diets.',
+      'Prioritise sleep and recovery.',
+      'Track waist measurements rather than relying only on body weight.',
+    ],
+    criteriaIntro: 'By the end of six months, aim to achieve:',
+    criteria: [
+      'Reduced waist circumference.',
+      'Flatter-looking stomach.',
+      'Better chest and shoulder definition.',
+      'Stronger back and arms.',
+      'Stronger legs.',
+      'Improved core strength.',
+      'Better cardiovascular endurance.',
+      'Increased strength on gym machines.',
+      'Improved overall fitness.',
+    ],
+    ultimateGoal: 'The ultimate goal is a lean, athletic, balanced physique — not simply a lower number on the weighing scale.',
+    commitment: [
+      'Five consistent gym sessions per week, sensible nutrition, sufficient sleep and progressive strength training.',
+      'Consistency over perfection.',
+      'Give yourself six months of disciplined effort and measure progress every two weeks.',
+    ],
+  }
+
+  const PLAN_WEEKS = 26
+  const PLAN_DAYS = PLAN_WEEKS * 7
+  const FLOW_IDS = ['jog', 'warm', 'incline', 'stretch', 'recovery']
+  const HABIT_IDS = PLAN.habits.map((x) => x.id)
+  const THEMES = ['auto', 'light', 'dark']
+  const BODY_FIELDS = [
+    { id: 'weight', label: 'Body weight', unit: 'kg', min: 30, max: 250 },
+    { id: 'waist', label: 'Waist', unit: 'cm', min: 40, max: 200 },
+    { id: 'chest', label: 'Chest', unit: 'cm', min: 50, max: 200 },
+    { id: 'arm', label: 'Upper arm', unit: 'cm', min: 15, max: 80 },
+  ]
+  const LIMIT = { w: [0, 500], reps: [0, 200], sec: [0, 3600] }
+
+  // Unique exercises, in the order they first appear in the week.
+  const EX = new Map()
+  for (const day of PLAN.days) {
+    for (const ex of day.exercises) {
+      if (!EX.has(ex.id)) EX.set(ex.id, { id: ex.id, name: ex.name, unit: ex.unit, day: day.name })
     }
   }
 
-  function saveProgress(progress) {
+  /* ---------- Small helpers ---------- */
+
+  const pad2 = (n) => String(n).padStart(2, '0')
+  const toKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+  const fromKey = (key) => {
+    const [y, m, d] = key.split('-').map(Number)
+    return new Date(y, m - 1, d)
+  }
+  const isDateKey = (v) => {
+    if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false
+    const d = fromKey(v)
+    return toKey(d) === v && d.getFullYear() >= 2000 && d.getFullYear() <= 2100
+  }
+  const todayKey = () => toKey(new Date())
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+  const addMonths = (d, n) => {
+    const x = new Date(d.getFullYear(), d.getMonth() + n, 1)
+    const lastDay = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate()
+    x.setDate(Math.min(d.getDate(), lastDay))
+    return x
+  }
+  const daysBetween = (a, b) => Math.round(
+    (Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5,
+  )
+  const weekdayIndex = (d) => (d.getDay() + 6) % 7 // Monday = 0
+  const mondayOf = (d) => addDays(d, -weekdayIndex(d))
+
+  const fmtLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  const fmtDow = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+  const fmtShort = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' })
+  const fmtFull = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+
+  const fmt = (n) => String(Math.round(n * 100) / 100)
+  const signed = (n) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${fmt(Math.abs(n))}`
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n))
+  const plural = (n, one, many = `${one}s`) => (n === 1 ? one : many)
+  const cx = (...parts) => parts.filter(Boolean).join(' ')
+  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+
+  function parseNum(text) {
+    const t = String(text).trim().replace(',', '.')
+    if (!/^\d+(\.\d*)?$/.test(t)) return null
+    return Number(t)
+  }
+
+  // Element builder. Text always goes in as text nodes, never as HTML.
+  function h(tag, props, ...kids) {
+    const el = document.createElement(tag)
+    if (props) {
+      for (const k of Object.keys(props)) {
+        const v = props[k]
+        if (v == null || v === false) continue
+        if (k === 'class') el.className = v
+        else if (k === 'text') el.textContent = v
+        else if (k === 'dataset') Object.assign(el.dataset, v)
+        else if (k === 'style') Object.assign(el.style, v)
+        else if (k.startsWith('on')) el.addEventListener(k.slice(2), v)
+        else if (k in el) el[k] = v
+        else el.setAttribute(k, v === true ? '' : String(v))
+      }
+    }
+    append(el, kids)
+    return el
+  }
+
+  function s(tag, attrs, ...kids) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+    for (const k of Object.keys(attrs || {})) {
+      if (attrs[k] == null) continue
+      if (k === 'text') el.textContent = attrs[k]
+      else el.setAttribute(k, String(attrs[k]))
+    }
+    append(el, kids)
+    return el
+  }
+
+  // Flattens nested child lists and drops empty entries.
+  function collect(kids, out = []) {
+    for (const kid of kids) {
+      if (kid == null || kid === false || kid === '') continue
+      if (Array.isArray(kid)) collect(kid, out)
+      else out.push(kid)
+    }
+    return out
+  }
+
+  const append = (el, kids) => el.append(...collect(kids))
+
+  /* ---------- State ---------- */
+
+  const STORAGE_KEY = 'lean-plan-v1'
+  const blank = () => ({ v: 1, startDate: null, theme: 'auto', days: {}, body: [], milestones: {}, criteria: {} })
+
+  // Rebuilds a clean state from untrusted input (localStorage or a backup file).
+  // Unknown keys are dropped. With strict on, a wrong value rejects the whole file.
+  function sanitize(raw, strict) {
+    if (!isObj(raw) || raw.v !== 1) throw new Error('This file is not a backup from this tracker.')
+    const fail = (msg) => { if (strict) throw new Error(msg) }
+    const num = (v, [min, max], what) => {
+      if (v === null || v === undefined) return null
+      if (typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max) return v
+      fail(`${what} is not a sensible number.`)
+      return null
+    }
+    const flags = (src, allowed, what) => {
+      const out = {}
+      if (src === undefined) return out
+      if (!isObj(src)) { fail(`${what} has the wrong shape.`); return out }
+      for (const k of Object.keys(src)) {
+        if (!allowed(k)) continue
+        if (typeof src[k] === 'boolean') out[k] = src[k]
+        else fail(`${what} should only hold true or false.`)
+      }
+      return out
+    }
+
+    const out = blank()
+
+    if (raw.startDate != null) {
+      if (isDateKey(raw.startDate)) out.startDate = raw.startDate
+      else fail('The start date is not a valid date.')
+    }
+    if (raw.theme != null) {
+      if (THEMES.includes(raw.theme)) out.theme = raw.theme
+      else fail('The theme setting is not recognised.')
+    }
+
+    if (raw.days !== undefined) {
+      if (!isObj(raw.days)) fail('The day log has the wrong shape.')
+      else {
+        const keys = Object.keys(raw.days)
+        if (keys.length > 4000) throw new Error('The day log is larger than this tracker can hold.')
+        for (const key of keys) {
+          const src = raw.days[key]
+          if (!isDateKey(key) || !isObj(src)) { fail('The day log contains an invalid date.'); continue }
+          const day = {
+            habits: flags(src.habits, (k) => HABIT_IDS.includes(k), 'A daily checklist'),
+            flow: flags(src.flow, (k) => FLOW_IDS.includes(k), 'A session checklist'),
+            sets: {},
+          }
+          if (src.sets !== undefined) {
+            if (!isObj(src.sets)) fail('A workout log has the wrong shape.')
+            else {
+              for (const id of Object.keys(src.sets)) {
+                if (!EX.has(id)) continue
+                const list = src.sets[id]
+                if (!Array.isArray(list) || list.length > 10) { fail('A workout log has the wrong shape.'); continue }
+                const timed = EX.get(id).unit === 'sec'
+                day.sets[id] = list.map((item) => {
+                  if (item == null) return { w: null, r: null, done: false }
+                  if (!isObj(item)) { fail('A logged set has the wrong shape.'); return { w: null, r: null, done: false } }
+                  if (item.done !== undefined && typeof item.done !== 'boolean') fail('A logged set has the wrong shape.')
+                  return {
+                    w: timed ? null : num(item.w, LIMIT.w, 'A logged weight'),
+                    r: num(item.r, timed ? LIMIT.sec : LIMIT.reps, 'A logged rep count'),
+                    done: item.done === true,
+                  }
+                })
+              }
+            }
+          }
+          out.days[key] = day
+        }
+      }
+    }
+
+    if (raw.body !== undefined) {
+      if (!Array.isArray(raw.body)) fail('The measurement log has the wrong shape.')
+      else {
+        if (raw.body.length > 4000) throw new Error('The measurement log is larger than this tracker can hold.')
+        const byDate = new Map()
+        for (const src of raw.body) {
+          if (!isObj(src) || !isDateKey(src.date)) { fail('The measurement log contains an invalid entry.'); continue }
+          const entry = { date: src.date }
+          for (const f of BODY_FIELDS) {
+            const v = num(src[f.id], [f.min, f.max], f.label)
+            if (v != null) entry[f.id] = v
+          }
+          if (src.photos !== undefined) {
+            if (typeof src.photos === 'boolean') { if (src.photos) entry.photos = true }
+            else fail('The measurement log contains an invalid entry.')
+          }
+          if (Object.keys(entry).length > 1) byDate.set(entry.date, entry)
+        }
+        out.body = [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : 1))
+      }
+    }
+
+    out.milestones = flags(raw.milestones, (k) => /^m[1-6]-\d$/.test(k), 'The milestone list')
+    out.criteria = flags(raw.criteria, (k) => /^c\d$/.test(k), 'The success criteria list')
+    return out
+  }
+
+  function load() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY))
+      return raw ? sanitize(raw, false) : blank()
     } catch {
-      // Storage unavailable (private mode); ticks still work for this visit.
+      return blank()
     }
   }
 
-  const progress = loadProgress()
+  let state = load()
+  let dayKeysCache = null
+  let saveWarned = false
 
-  document.querySelectorAll('.day').forEach((day) => {
-    const key = day.dataset.day
-    const boxes = [...day.querySelectorAll('input[type="checkbox"]')]
-    const count = day.querySelector('.progress-count')
-    const bar = day.querySelector('.bar span')
+  function save() {
+    dayKeysCache = null
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    } catch {
+      if (!saveWarned) {
+        saveWarned = true
+        toast('Could not save. Browser storage is unavailable.')
+      }
+    }
+  }
 
-    function render() {
-      const done = boxes.filter((box) => box.checked).length
-      count.textContent = `${done}/${boxes.length}`
-      bar.style.width = `${(done / boxes.length) * 100}%`
+  const ui = {
+    tab: 'today',
+    date: todayKey(),
+    strengthEx: null,
+    bodyDraft: { date: todayKey() },
+    open: {},
+    showAllLog: false,
+    importMsg: '',
+  }
+
+  /* ---------- Reading the log ---------- */
+
+  const dayPlan = (key) => PLAN.days[weekdayIndex(fromKey(key))]
+  const ensureDay = (key) => (state.days[key] ??= { habits: {}, flow: {}, sets: {} })
+  const emptySet = () => ({ w: null, r: null, done: false })
+
+  function setsOf(key, ex) {
+    const saved = state.days[key]?.sets?.[ex.id] || []
+    return Array.from({ length: ex.sets }, (_, i) => saved[i] || emptySet())
+  }
+
+  function writeSet(key, ex, i, patch) {
+    const day = ensureDay(key)
+    const list = (day.sets[ex.id] ??= [])
+    while (list.length < Math.max(ex.sets, i + 1)) list.push(emptySet())
+    Object.assign(list[i], patch)
+  }
+
+  function setCounts(key) {
+    let done = 0
+    let total = 0
+    for (const ex of dayPlan(key).exercises) {
+      total += ex.sets
+      done += setsOf(key, ex).filter((x) => x.done).length
+    }
+    return { done, total }
+  }
+
+  function workoutAuto(key) {
+    const p = dayPlan(key)
+    if (p.type === 'gym') {
+      const c = setCounts(key)
+      return c.total > 0 && c.done === c.total
+    }
+    if (p.type === 'recovery') return Boolean(state.days[key]?.flow?.recovery)
+    return false
+  }
+
+  function workoutDone(key) {
+    const manual = state.days[key]?.habits?.workout
+    return typeof manual === 'boolean' ? manual : workoutAuto(key)
+  }
+
+  function dayStatus(key) {
+    const p = dayPlan(key)
+    if (p.type === 'rest') return ''
+    if (workoutDone(key)) return 'done'
+    if (p.type === 'gym') {
+      const flow = state.days[key]?.flow || {}
+      if (setCounts(key).done > 0 || FLOW_IDS.some((id) => flow[id])) return 'part'
+    }
+    return ''
+  }
+
+  function dayKeys() {
+    return (dayKeysCache ??= Object.keys(state.days).sort())
+  }
+
+  const hasNumbers = (x) => x && (x.done || x.w != null || x.r != null)
+
+  function lastSession(exId, beforeKey) {
+    const keys = dayKeys()
+    for (let i = keys.length - 1; i >= 0; i--) {
+      if (keys[i] >= beforeKey) continue
+      const list = state.days[keys[i]].sets?.[exId]
+      if (list && list.some(hasNumbers)) return { key: keys[i], sets: list }
+    }
+    return null
+  }
+
+  function describeSets(unit, list) {
+    const used = list.filter((x) => x && (x.w != null || x.r != null))
+    if (!used.length) return 'ticked without numbers'
+    const reps = (x) => (x.r != null ? fmt(x.r) : '–')
+    if (unit === 'sec') return `${used.map(reps).join(' · ')} s`
+    const first = used[0].w
+    if (used.every((x) => x.w === first)) return `${first != null ? `${fmt(first)} kg × ` : ''}${used.map(reps).join(' · ')}`
+    return `${used.map((x) => `${x.w != null ? fmt(x.w) : '–'}×${reps(x)}`).join(' · ')} kg`
+  }
+
+  function history(exId) {
+    const unit = EX.get(exId).unit
+    const out = []
+    for (const key of dayKeys()) {
+      const list = state.days[key].sets?.[exId]
+      if (!list) continue
+      const values = list.filter(Boolean).map((x) => (unit === 'sec' ? x.r : x.w)).filter((v) => v != null)
+      if (values.length) out.push({ key, v: Math.max(...values), note: describeSets(unit, list) })
+    }
+    return out
+  }
+
+  function planInfo() {
+    const start = fromKey(state.startDate || todayKey())
+    const today = fromKey(todayKey())
+    const day = daysBetween(start, today)
+    let month = 0
+    if (day > 0) {
+      month = (today.getFullYear() - start.getFullYear()) * 12 + today.getMonth() - start.getMonth()
+      if (today.getDate() < start.getDate()) month -= 1
+    }
+    return {
+      start,
+      end: addDays(start, PLAN_DAYS - 1),
+      day,
+      phase: day < 0 ? 'before' : day >= PLAN_DAYS ? 'after' : 'during',
+      week: clamp(Math.floor(day / 7) + 1, 1, PLAN_WEEKS),
+      month: clamp(month, 0, 5),
+      pct: clamp(day / PLAN_DAYS, 0, 1),
+    }
+  }
+
+  function weekLine(info) {
+    if (info.phase === 'before') return `Starts in ${-info.day} ${plural(-info.day, 'day')}`
+    if (info.phase === 'after') return `All ${PLAN_WEEKS} weeks complete`
+    return `Week ${info.week} of ${PLAN_WEEKS}`
+  }
+
+  function sessionStats() {
+    const today = todayKey()
+    const mon = mondayOf(fromKey(today))
+    let week = 0
+    for (let i = 0; i < 5; i++) if (workoutDone(toKey(addDays(mon, i)))) week++
+
+    let total = 0
+    for (const key of dayKeys()) if (dayPlan(key).type === 'gym' && workoutDone(key)) total++
+
+    let streak = 0
+    const earliest = dayKeys()[0]
+    if (earliest) {
+      for (let d = fromKey(today); toKey(d) >= earliest; d = addDays(d, -1)) {
+        const key = toKey(d)
+        if (dayPlan(key).type !== 'gym') continue
+        if (workoutDone(key)) streak++
+        else if (key !== today) break
+      }
+    }
+    return { week, total, streak }
+  }
+
+  function lastBodyDate(field) {
+    for (let i = state.body.length - 1; i >= 0; i--) {
+      const v = state.body[i][field]
+      if (v != null && v !== false) return state.body[i].date
+    }
+    return null
+  }
+
+  function dueList() {
+    const today = fromKey(todayKey())
+    const every = (field, label, freq, next) => {
+      const last = lastBodyDate(field)
+      if (!last) return { field, label, freq, last, due: true, status: 'Not logged yet' }
+      const n = daysBetween(today, next(fromKey(last)))
+      return { field, label, freq, last, due: n <= 0, status: n <= 0 ? 'Due now' : `Next in ${n} ${plural(n, 'day')}` }
+    }
+    const mon = mondayOf(today)
+    const from = toKey(mon)
+    const to = toKey(addDays(mon, 6))
+    const weighIns = state.body.filter((b) => b.weight != null && b.date >= from && b.date <= to).length
+    const keys = dayKeys().filter((k) => Object.values(state.days[k].sets || {}).some((list) => list.some(hasNumbers)))
+    const lastLift = keys[keys.length - 1] || null
+    return [
+      { field: 'weight', label: 'Morning body weight', freq: '3–4 times per week', last: lastBodyDate('weight'), due: weighIns < 3, status: `${weighIns} of 3–4 this week` },
+      every('waist', 'Waist circumference', 'Every 2 weeks', (d) => addDays(d, 14)),
+      every('chest', 'Chest circumference', 'Monthly', (d) => addMonths(d, 1)),
+      every('arm', 'Upper-arm circumference', 'Monthly', (d) => addMonths(d, 1)),
+      every('photos', 'Front, side and back photos', 'Monthly', (d) => addMonths(d, 1)),
+      { field: null, label: 'Gym strength', freq: 'Every workout', last: lastLift, due: false, status: lastLift ? `Last logged ${fmtShort.format(fromKey(lastLift))}` : 'Logged in Workout' },
+    ]
+  }
+
+  /* ---------- Rendering shell ---------- */
+
+  const root = document.getElementById('view')
+  const tipEl = document.getElementById('tip')
+  const toastEl = document.getElementById('toast')
+  const tabButtons = [...document.querySelectorAll('.tabs button')]
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  let mounts = []
+  let resizer = null
+  let clearers = []
+  const redraws = new WeakMap()
+
+  function render(focusKey) {
+    const fk = focusKey || document.activeElement?.dataset?.fk
+    const y = window.scrollY
+    hideTip()
+    resizer?.disconnect()
+    resizer = new ResizeObserver((entries) => {
+      for (const entry of entries) redraws.get(entry.target)?.()
+    })
+    mounts = []
+    clearers = []
+    root.replaceChildren(...collect([VIEWS[ui.tab]()]))
+    for (const fn of mounts) fn()
+    for (const b of tabButtons) {
+      if (b.dataset.tab === ui.tab) b.setAttribute('aria-current', 'page')
+      else b.removeAttribute('aria-current')
+    }
+    if (fk) root.querySelector(`[data-fk="${CSS.escape(fk)}"]`)?.focus({ preventScroll: true })
+    if (window.scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' })
+  }
+
+  function go(tab) {
+    ui.tab = tab
+    render()
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  let toastTimer
+  function toast(msg) {
+    toastEl.textContent = msg
+    toastEl.classList.add('is-on')
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2600)
+  }
+
+  function showTip(x, y, lines) {
+    tipEl.replaceChildren(h('strong', { text: lines[0] }), ...lines.slice(1).filter(Boolean).map((t) => h('span', { text: t })))
+    tipEl.hidden = false
+    const box = tipEl.getBoundingClientRect()
+    let left = x + 12
+    let top = y - box.height - 12
+    if (left + box.width > window.innerWidth - 8) left = x - box.width - 12
+    if (left < 8) left = 8
+    if (top < 8) top = y + 16
+    tipEl.style.left = `${left}px`
+    tipEl.style.top = `${top}px`
+  }
+
+  function hideTip() {
+    tipEl.hidden = true
+  }
+
+  function applyTheme() {
+    const el = document.documentElement
+    if (state.theme === 'auto') el.removeAttribute('data-theme')
+    else el.setAttribute('data-theme', state.theme)
+    const forced = state.theme === 'light' ? '#f6f5f2' : state.theme === 'dark' ? '#111214' : null
+    document.getElementById('tc-light').content = forced || '#f6f5f2'
+    document.getElementById('tc-dark').content = forced || '#111214'
+  }
+
+  /* ---------- Shared pieces ---------- */
+
+  const card = (title, ...kids) => h('section', { class: 'card' }, title && h('h2', { text: title }), kids)
+  const list = (items, ordered) => h(ordered ? 'ol' : 'ul', { class: 'list' }, items.map((t) => h('li', { text: t })))
+  const progressBar = (ratio, label) => h('div', {
+    class: 'bar', role: 'progressbar', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(ratio * 100),
+  }, h('span', { style: { width: `${clamp(ratio, 0, 1) * 100}%` } }))
+
+  function pageHead(title, eyebrow) {
+    return h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: eyebrow }), h('h1', { class: 'page-title', text: title }))
+  }
+
+  function table(head, rows, numCols = []) {
+    const cls = (i) => (numCols.includes(i) ? 'num' : null)
+    return h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' },
+      h('thead', null, h('tr', null, head.map((c, i) => h('th', { scope: 'col', class: cls(i), text: c })))),
+      h('tbody', null, rows.map((row) => h('tr', { class: row.cls || null },
+        (row.cells || row).map((c, i) => h(i === 0 ? 'th' : 'td', { scope: i === 0 ? 'row' : null, class: cls(i) }, c)))))))
+  }
+
+  function details(id, summary, ...kids) {
+    return h('details', { class: 'more', open: Boolean(ui.open[id]), ontoggle: (e) => { ui.open[id] = e.target.open } },
+      h('summary', { text: summary, dataset: { fk: `details-${id}` } }), kids)
+  }
+
+  function checkRow({ fk, checked, title, sub, onToggle }) {
+    return h('li', { class: 'ex' }, h('label', null,
+      h('input', { type: 'checkbox', checked: Boolean(checked), dataset: { fk }, onchange: (e) => onToggle(e.target.checked) }),
+      h('span', { class: 'check' }),
+      h('span', { class: 'ex-main' }, h('span', { class: 'ex-name', text: title }), sub && h('span', { class: 'ex-target', text: sub }))))
+  }
+
+  function dateBar() {
+    const today = todayKey()
+    const sel = fromKey(ui.date)
+    const mon = mondayOf(sel)
+    const pick = (key) => { ui.date = key; render() }
+    const strip = h('div', { class: 'week' }, PLAN.days.map((p, i) => {
+      const d = addDays(mon, i)
+      const key = toKey(d)
+      const st = dayStatus(key)
+      const label = [fmtLong.format(d), key === today && 'today', p.title, st === 'done' && 'completed', st === 'part' && 'partly logged'].filter(Boolean).join(', ')
+      return h('button', {
+        type: 'button', class: cx('wd', p.key, key === ui.date && 'is-sel', key === today && 'is-today'),
+        'aria-pressed': String(key === ui.date), 'aria-label': label, dataset: { fk: `wd-${i}` }, onclick: () => pick(key),
+      }, h('span', { class: 'wd-name', text: p.short }), h('span', { class: 'wd-num', text: String(d.getDate()) }), h('span', { class: cx('wd-dot', st) }))
+    }))
+    return h('section', { class: 'datebar', 'aria-label': 'Choose a day' },
+      h('div', { class: 'datebar-top' },
+        h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Previous week', dataset: { fk: 'wk-prev' }, onclick: () => pick(toKey(addDays(sel, -7))) }, '‹'),
+        h('div', { class: 'datebar-label' },
+          h('strong', { text: fmtLong.format(sel) }),
+          ui.date === today
+            ? h('span', { class: 'pill', text: 'Today' })
+            : h('button', { type: 'button', class: 'pill pill-btn', text: 'Back to today', dataset: { fk: 'to-today' }, onclick: () => pick(today) })),
+        h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Next week', dataset: { fk: 'wk-next' }, onclick: () => pick(toKey(addDays(sel, 7))) }, '›')),
+      strip)
+  }
+
+  function flowSteps(p) {
+    return [
+      { id: 'jog', title: 'Treadmill jogging', dose: p.leg ? '5–10 minutes, easy' : '15 minutes' },
+      { id: 'warm', title: 'Dynamic warm-up', dose: '2–3 minutes' },
+      { id: 'weights', title: 'Weight training', dose: '40–50 minutes' },
+      { id: 'incline', title: p.leg ? 'Easy walking' : 'Incline walking', dose: p.leg ? 'Optional' : '10 minutes if comfortable' },
+      { id: 'stretch', title: 'Stretching', dose: '3–5 minutes' },
+    ]
+  }
+
+  function flowRow(key, step) {
+    return checkRow({
+      fk: `flow-${step.id}`,
+      checked: state.days[key]?.flow?.[step.id],
+      title: step.title,
+      sub: step.dose,
+      onToggle: (v) => {
+        const day = ensureDay(key)
+        day.flow[step.id] = v
+        if (step.id === 'recovery') delete day.habits.workout
+        save()
+        render()
+      },
+    })
+  }
+
+  function dayHead(p, count, unit) {
+    return h('div', { class: 'day-head' },
+      h('div', null, h('span', { class: 'day-tag', text: p.name }), h('h2', { class: 'big', text: p.title })),
+      count && h('div', { class: 'progress' }, h('span', { class: 'progress-count', text: count }), unit))
+  }
+
+  // The day's session at a glance. Used on Today, and on Workout for non-gym days.
+  function sessionCard(key) {
+    const p = dayPlan(key)
+    if (p.type === 'rest') {
+      return h('section', { class: cx('day', p.key) }, dayHead(p),
+        h('p', { class: 'focus', text: 'No training today. Prioritise sleep and recovery.' }))
+    }
+    if (p.type === 'recovery') {
+      return h('section', { class: cx('day', p.key) }, dayHead(p),
+        h('ul', { class: 'exercises plain' }, flowRow(key, { id: 'recovery', title: 'Brisk walking or cycling', dose: '30–40 minutes' })))
+    }
+    const c = setCounts(key)
+    const steps = flowSteps(p)
+    const flow = state.days[key]?.flow || {}
+    const allSets = c.done === c.total
+    const done = steps.filter((x) => (x.id === 'weights' ? allSets : flow[x.id])).length
+    return h('section', { class: cx('day', p.key) },
+      dayHead(p, `${done}/${steps.length}`, 'steps'),
+      h('p', { class: 'focus', text: p.focus }),
+      progressBar(done / steps.length, 'Session progress'),
+      h('ol', { class: 'exercises' }, steps.map((step) => (step.id === 'weights'
+        ? h('li', { class: 'ex' }, h('button', { type: 'button', class: 'ex-link', dataset: { fk: 'open-weights' }, onclick: () => go('workout') },
+          h('span', { class: cx('check', allSets && 'is-on') }),
+          h('span', { class: 'ex-main' }, h('span', { class: 'ex-name', text: step.title }), h('span', { class: 'ex-target', text: step.dose })),
+          h('span', { class: 'ex-right', text: `${c.done}/${c.total} sets ›` })))
+        : flowRow(key, step)))),
+      h('button', { type: 'button', class: 'btn btn-primary btn-block', text: allSets ? 'Review workout' : c.done ? 'Continue workout' : 'Start workout', dataset: { fk: 'open-workout' }, onclick: () => go('workout') }))
+  }
+
+  /* ---------- Today ---------- */
+
+  function viewToday() {
+    const info = planInfo()
+    const key = ui.date
+    const hero = h('header', { class: 'hero' },
+      h('p', { class: 'eyebrow', text: '6-Month Body Transformation Plan' }),
+      h('h1', null, 'Lean ', h('span', { class: 'hl', text: 'Athletic' })),
+      h('p', { class: 'lede' }, h('strong', { text: weekLine(info) }), ` · Month ${info.month + 1} – ${PLAN.months[info.month].name}`),
+      progressBar(info.pct, 'Plan progress'),
+      h('p', { class: 'hero-meta', text: `${fmtFull.format(info.start)} to ${fmtFull.format(info.end)}` }))
+
+    let setup = null
+    if (!state.startDate) {
+      const input = h('input', { type: 'date', value: todayKey(), dataset: { fk: 'start-input' } })
+      setup = card('Set your start date',
+        h('p', { class: 'note', text: 'The six months are counted from this day. You can change it later under Plan.' }),
+        h('div', { class: 'row' },
+          h('label', { class: 'field grow' }, h('span', { text: 'First day of the plan' }), input),
+          h('button', {
+            type: 'button', class: 'btn btn-primary', text: 'Start plan', dataset: { fk: 'start-btn' },
+            onclick: () => {
+              if (!isDateKey(input.value)) return toast('Pick a valid date.')
+              state.startDate = input.value
+              save()
+              render()
+            },
+          })))
     }
 
-    function persist() {
-      progress[key] = boxes.map((box) => box.checked)
-      saveProgress(progress)
-      render()
+    const habits = PLAN.habits.filter((x) => x.id !== 'workout' || dayPlan(key).type !== 'rest')
+    const isOn = (x) => (x.id === 'workout' ? workoutDone(key) : Boolean(state.days[key]?.habits?.[x.id]))
+    const checklist = h('section', { class: 'card' },
+      h('div', { class: 'card-head' }, h('h2', { text: 'Daily checklist' }),
+        h('div', { class: 'progress' }, h('span', { class: 'progress-count', text: `${habits.filter(isOn).length}/${habits.length}` }), 'done')),
+      h('ul', { class: 'exercises plain' }, habits.map((x) => checkRow({
+        fk: `habit-${x.id}`,
+        checked: isOn(x),
+        title: x.label,
+        sub: x.id === 'workout' && dayPlan(key).type === 'gym' ? 'Ticks itself when every set is logged.' : null,
+        onToggle: (v) => { ensureDay(key).habits[x.id] = v; save(); render() },
+      }))))
+
+    const st = sessionStats()
+    const tile = (label, value, unit, sub) => h('div', { class: 'tile' },
+      h('div', { class: 'tile-label', text: label }),
+      h('div', { class: 'tile-value' }, value, unit && h('small', { text: ` ${unit}` })),
+      sub && h('div', { class: 'tile-sub', text: sub }))
+    const stats = h('section', { class: 'tiles three', 'aria-label': 'Session totals' },
+      tile('This week', String(st.week), '/ 5', 'gym sessions'),
+      tile('Streak', String(st.streak), null, `${plural(st.streak, 'session')} in a row`),
+      tile('Completed', String(st.total), null, `${plural(st.total, 'session')} so far`))
+
+    const due = dueList().filter((d) => d.field && d.due)
+    const measure = card('Measurements',
+      due.length
+        ? [h('p', { class: 'note', text: 'Due according to your tracking schedule:' }),
+          table(['Measurement', 'Status'], due.map((d) => [
+            [d.label, h('span', { class: 'sub', text: d.freq })],
+            h('span', { class: 'status due', text: d.status })]), [1])]
+        : h('p', { class: 'note', text: 'Nothing due right now. Measure your progress consistently.' }),
+      h('button', { type: 'button', class: 'btn btn-block', text: 'Log measurements', dataset: { fk: 'open-progress' }, onclick: () => go('progress') }))
+
+    return [hero, setup, dateBar(), sessionCard(key), checklist, stats, measure]
+  }
+
+  /* ---------- Workout ---------- */
+
+  function exerciseCard(key, ex) {
+    const timed = ex.unit === 'sec'
+    const sets = setsOf(key, ex)
+    const last = lastSession(ex.id, key)
+    const doneCount = sets.filter((x) => x.done).length
+    const range = ex.lo === ex.hi ? String(ex.lo) : `${ex.lo}–${ex.hi}`
+
+    // The weight we expect for set i when nothing is typed yet.
+    const ghost = (i) => {
+      const now = setsOf(key, ex)
+      for (let j = i - 1; j >= 0; j--) if (now[j].w != null) return now[j].w
+      const prev = last?.sets.filter(Boolean) || []
+      return prev[i]?.w ?? prev[prev.length - 1]?.w ?? null
     }
 
-    const saved = progress[key] || []
-    boxes.forEach((box, i) => {
-      box.checked = Boolean(saved[i])
-      box.addEventListener('change', persist)
+    const weightInputs = []
+    const syncGhosts = () => weightInputs.forEach((input, i) => {
+      const g = ghost(i)
+      input.placeholder = g != null ? fmt(g) : '0'
     })
 
-    day.querySelector('.reset').addEventListener('click', () => {
-      boxes.forEach((box) => { box.checked = false })
-      persist()
+    const numInput = ({ fk, value, unit, label, placeholder, limit, hint, onValue, onEnter }) => {
+      const input = h('input', {
+        type: 'text', inputmode: unit === 'kg' ? 'decimal' : 'numeric', autocomplete: 'off', enterkeyhint: hint,
+        value: value == null ? '' : fmt(value), placeholder, 'aria-label': label, dataset: { fk },
+        oninput: () => {
+          const text = input.value.trim()
+          const n = text === '' ? null : parseNum(text)
+          const ok = text === '' || (n != null && n >= limit[0] && n <= limit[1])
+          input.setAttribute('aria-invalid', String(!ok))
+          onValue(ok ? n : null)
+        },
+        onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter() } },
+      })
+      return h('span', { class: 'num-field' }, input, h('span', { text: unit }))
+    }
+
+    const toggle = (i, checked, focusKey) => {
+      const patch = { done: checked }
+      if (checked && !timed && setsOf(key, ex)[i].w == null && ghost(i) != null) patch.w = ghost(i)
+      writeSet(key, ex, i, patch)
+      delete ensureDay(key).habits.workout
+      save()
+      render(focusKey)
+    }
+
+    const rows = sets.map((set, i) => {
+      const n = i + 1
+      const nextFocus = i + 1 < ex.sets ? `r-${ex.id}-${i + 1}` : `t-${ex.id}-${i}`
+      const weight = timed ? null : numInput({
+        fk: `w-${ex.id}-${i}`, value: set.w, unit: 'kg', label: `${ex.name}, set ${n}, weight in kilograms`,
+        limit: LIMIT.w, hint: 'next',
+        onValue: (v) => { writeSet(key, ex, i, { w: v }); save(); syncGhosts() },
+        onEnter: () => root.querySelector(`[data-fk="r-${ex.id}-${i}"]`)?.focus(),
+      })
+      if (weight) weightInputs.push(weight.firstChild)
+      const reps = numInput({
+        fk: `r-${ex.id}-${i}`, value: set.r, unit: timed ? 'sec' : 'reps', placeholder: range,
+        label: `${ex.name}, set ${n}, ${timed ? 'seconds held' : 'repetitions'}`,
+        limit: timed ? LIMIT.sec : LIMIT.reps, hint: 'done',
+        onValue: (v) => { writeSet(key, ex, i, { r: v }); save() },
+        onEnter: () => toggle(i, true, nextFocus),
+      })
+      return h('li', { class: cx('set', timed && 'one', set.done && 'is-done') },
+        h('span', { class: 'set-n', text: `Set ${n}` }), weight, reps,
+        h('label', { class: 'tick' },
+          h('input', { type: 'checkbox', checked: set.done, 'aria-label': `${ex.name}, set ${n} done`, dataset: { fk: `t-${ex.id}-${i}` }, onchange: (e) => toggle(i, e.target.checked) }),
+          h('span', { class: 'check' })))
+    })
+    syncGhosts()
+
+    // Progressive overload: every prescribed set done at the top of the rep range.
+    const atTop = (arr) => arr.length >= ex.sets && arr.slice(0, ex.sets).every((x) => x && x.done && x.r != null && x.r >= ex.hi)
+    let cue = null
+    if (!timed) {
+      if (atTop(sets)) cue = `All ${ex.sets} sets at ${ex.hi} reps. Add a little weight next time.`
+      else if (last && atTop(last.sets)) {
+        const w = last.sets[0].w
+        const same = w != null && last.sets.slice(0, ex.sets).every((x) => x.w === w)
+        const now = sets.find((x) => x.w != null)?.w
+        if (!(same && now != null && now > w)) {
+          cue = same
+            ? `You hit ${ex.hi} reps on every set at ${fmt(w)} kg last time. Try a small increase today, for example ${fmt(w + 2.5)} kg.`
+            : `You hit ${ex.hi} reps on every set last time. Add a little weight today.`
+        }
+      }
+    }
+
+    return h('li', { class: 'xc' },
+      h('div', { class: 'xc-head' },
+        h('span', { class: cx('check', doneCount === ex.sets && 'is-on') }),
+        h('div', null, h('h3', { text: ex.name }),
+          h('p', { class: 'xc-meta', text: `Rest ${ex.big ? '90–120' : '60–90'} s between sets` }),
+          last && h('p', { class: 'xc-meta xc-last', text: `Last: ${describeSets(ex.unit, last.sets)}, ${fmtDow.format(fromKey(last.key))}` })),
+        h('div', { class: 'dose' }, String(ex.sets), h('span', { class: 'x', text: '×' }), timed ? `${range} s` : range,
+          h('small', { text: timed ? 'sets × hold' : 'sets × reps' }))),
+      cue && h('p', { class: 'cue' }, h('b', { text: '↑' }), h('span', { text: cue })),
+      h('ol', { class: 'sets' }, rows))
+  }
+
+  const rulesCard = () => card('Weight training rules', list(PLAN.rules))
+
+  function viewWorkout() {
+    const key = ui.date
+    const p = dayPlan(key)
+    const head = [pageHead('Workout', weekLine(planInfo())), dateBar()]
+    if (p.type !== 'gym') return [...head, sessionCard(key), p.type === 'recovery' && card('Cardio guidelines', list(PLAN.cardioGuidelines))]
+
+    const c = setCounts(key)
+    const steps = flowSteps(p)
+    const step = (id) => flowRow(key, steps.find((x) => x.id === id))
+    return [...head, h('div', { class: cx('daywrap', p.key) },
+      h('section', { class: 'day' },
+        dayHead(p, `${c.done}/${c.total}`, 'sets'),
+        h('p', { class: 'focus', text: p.focus }),
+        progressBar(c.done / c.total, 'Sets completed')),
+      h('section', { class: 'card' },
+        h('h2', { text: 'Warm-up' }),
+        h('p', { class: 'note', text: `Cardio today: ${p.cardio}.` }),
+        h('ul', { class: 'exercises plain' }, step('jog'), step('warm')),
+        details('treadmill', 'Treadmill routine',
+          table(['Duration', 'Speed'], PLAN.treadmill, [1]),
+          list(PLAN.treadmillNotes))),
+      h('ol', { class: 'xlist', 'aria-label': 'Weight training' }, p.exercises.map((ex) => exerciseCard(key, ex))),
+      h('section', { class: 'card' },
+        h('h2', { text: 'Finish' }),
+        h('ul', { class: 'exercises plain' }, step('incline'), step('stretch'))),
+      rulesCard())]
+  }
+
+  /* ---------- Charts ---------- */
+
+  function niceTicks(lo, hi, count) {
+    const raw = (hi - lo) / count
+    const mag = 10 ** Math.floor(Math.log10(raw))
+    const norm = raw / mag
+    const stepSize = (norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10) * mag
+    const out = []
+    for (let v = Math.floor(lo / stepSize) * stepSize; v < hi + stepSize - 1e-9; v += stepSize) out.push(Math.round(v * 1000) / 1000)
+    return out
+  }
+
+  // One series over time: 2px line, ringed dots, a labelled end point, a crosshair tooltip.
+  function lineChart({ label, unit, points, band, minPad }) {
+    const last = points[points.length - 1]
+    const host = h('div', {
+      class: 'chart', tabIndex: 0, role: 'group',
+      'aria-label': `${label} chart with ${points.length} ${plural(points.length, 'entry', 'entries')}. Latest ${fmt(last.v)} ${unit} on ${fmtShort.format(fromKey(last.key))}. Use the left and right arrow keys to read each value.`,
     })
 
+    const t0 = fromKey(points[0].key)
+    const tEnd = [fromKey(last.key), fromKey(todayKey()), addDays(t0, 27)].reduce((a, b) => (a > b ? a : b))
+    const span = Math.max(1, daysBetween(t0, tEnd))
+    let lo = Math.min(...points.map((p) => p.v))
+    let hi = Math.max(...points.map((p) => p.v))
+    if (band) { lo = Math.min(lo, band.lo); hi = Math.max(hi, band.hi) }
+    const padY = Math.max((hi - lo) * 0.08, minPad)
+    const ticks = niceTicks(lo - padY, hi + padY, 4)
+    lo = ticks[0]
+    hi = ticks[ticks.length - 1]
+
+    let width = 0
+    let active = -1
+    let px = []
+    let py = []
+    let cross = null
+    let marker = null
+
+    const show = (i) => {
+      active = i
+      if (!cross) return
+      cross.setAttribute('x1', px[i])
+      cross.setAttribute('x2', px[i])
+      cross.setAttribute('visibility', 'visible')
+      marker.setAttribute('cx', px[i])
+      marker.setAttribute('cy', py[i])
+      marker.setAttribute('visibility', 'visible')
+      const box = host.getBoundingClientRect()
+      showTip(box.left + px[i], box.top + py[i], [`${fmt(points[i].v)} ${unit}`, fmtDow.format(fromKey(points[i].key)), points[i].note])
+    }
+
+    const clear = () => {
+      active = -1
+      cross?.setAttribute('visibility', 'hidden')
+      marker?.setAttribute('visibility', 'hidden')
+      hideTip()
+    }
+
+    const nearest = (clientX) => {
+      const x = clientX - host.getBoundingClientRect().left
+      let best = 0
+      for (let i = 1; i < px.length; i++) if (Math.abs(px[i] - x) < Math.abs(px[best] - x)) best = i
+      return best
+    }
+
+    const draw = () => {
+      const W = Math.floor(host.clientWidth)
+      if (W < 120 || W === width) return
+      width = W
+      const H = 220
+      const m = { t: 12, r: 72, b: 28, l: 40 }
+      const iw = W - m.l - m.r
+      const ih = H - m.t - m.b
+      const y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * ih
+      px = points.map((p) => m.l + (daysBetween(t0, fromKey(p.key)) / span) * iw)
+      py = points.map((p) => y(p.v))
+
+      const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' })
+      let bandLabel = null
+      if (band) {
+        const top = y(band.hi)
+        const height = y(band.lo) - top
+        svg.append(s('rect', { class: 'band', x: m.l, y: top, width: iw, height }))
+        bandLabel = s('text', { class: 'band-label', x: m.l + 8, y: top - 6, text: band.label })
+      }
+      for (const t of ticks) {
+        svg.append(s('line', { class: t === lo ? 'axis-line' : 'grid-line', x1: m.l, x2: m.l + iw, y1: y(t), y2: y(t) }),
+          s('text', { class: 'tick-text', x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end', text: fmt(t) }))
+      }
+      const maxTicks = W < 480 ? 4 : 6
+      const stepDays = [1, 2, 7, 14, 28, 56, 91].find((d) => span / d <= maxTicks) || 182
+      for (let d = 0; d <= span; d += stepDays) {
+        svg.append(s('text', { class: 'tick-text', x: m.l + (d / span) * iw, y: H - 8, 'text-anchor': d === 0 ? 'start' : 'middle', text: fmtShort.format(addDays(t0, d)) }))
+      }
+      if (bandLabel) svg.append(bandLabel)
+      cross = s('line', { class: 'cross', y1: m.t, y2: m.t + ih, visibility: 'hidden' })
+      svg.append(cross)
+      if (points.length > 1) svg.append(s('path', { class: 'series-line', d: points.map((_, i) => `${i ? 'L' : 'M'}${px[i].toFixed(1)} ${py[i].toFixed(1)}`).join(' ') }))
+      const allDots = iw / points.length >= 20
+      points.forEach((_, i) => {
+        if (allDots || i === points.length - 1) svg.append(s('circle', { class: 'series-dot', cx: px[i], cy: py[i], r: 5 }))
+      })
+      const end = points.length - 1
+      svg.append(s('text', { class: 'end-label', x: px[end] + 11, y: py[end] + 4, text: `${fmt(last.v)} ${unit}` }))
+      marker = s('circle', { class: 'series-dot', r: 6, visibility: 'hidden' })
+      svg.append(marker)
+      host.replaceChildren(svg)
+      if (active >= 0) show(active)
+    }
+
+    host.addEventListener('pointermove', (e) => show(nearest(e.clientX)))
+    host.addEventListener('pointerdown', (e) => show(nearest(e.clientX)))
+    host.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clear() })
+    host.addEventListener('blur', clear)
+    host.addEventListener('focus', () => { if (host.matches(':focus-visible')) show(points.length - 1) })
+    host.addEventListener('keydown', (e) => {
+      const n = points.length
+      let i = active < 0 ? n - 1 : active
+      if (e.key === 'ArrowLeft') i -= 1
+      else if (e.key === 'ArrowRight') i += 1
+      else if (e.key === 'Home') i = 0
+      else if (e.key === 'End') i = n - 1
+      else if (e.key === 'Escape') return clear()
+      else return
+      e.preventDefault()
+      show(clamp(i, 0, n - 1))
+    })
+
+    redraws.set(host, draw)
+    clearers.push(clear)
+    mounts.push(() => { draw(); resizer.observe(host) })
+    return host
+  }
+
+  // Calendar grid: one column per plan week, one cell per day.
+  function consistencyCard() {
+    const info = planInfo()
+    const today = todayKey()
+    const startKey = toKey(info.start)
+    const endKey = toKey(info.end)
+    const firstMon = mondayOf(info.start)
+    const weeks = Math.ceil((daysBetween(firstMon, info.end) + 1) / 7)
+    const cells = []
+    const weekRows = []
+    let planned = 0
+    let completed = 0
+
+    for (let w = 0; w < weeks; w++) {
+      let sessions = 0
+      let walk = false
+      let started = false
+      for (let d = 0; d < 7; d++) {
+        const date = addDays(firstMon, w * 7 + d)
+        const key = toKey(date)
+        const p = PLAN.days[d]
+        const st = dayStatus(key)
+        const inPlan = key >= startKey && key <= endKey
+        const past = key <= today
+        let cls = ''
+        let text = ''
+        if (!inPlan) cls = 'out'
+        else if (!past) { cls = 'future'; text = 'Upcoming' } else if (p.type === 'rest') text = 'Rest day'
+        else if (st === 'done') { cls = 'l2'; text = 'Completed' } else if (st === 'part') {
+          const c = setCounts(key)
+          cls = 'l1'
+          text = `${c.done} of ${c.total} sets`
+        } else text = 'Not logged'
+        if (inPlan && past) {
+          started = true
+          if (p.type === 'gym') { planned++; if (st === 'done') { completed++; sessions++ } }
+          if (p.type === 'recovery' && st === 'done') walk = true
+        }
+        const lines = [text, `${fmtDow.format(date)} · ${p.title}`]
+        const cell = h('button', {
+          type: 'button', class: cx('hc', cls), tabIndex: -1, disabled: !inPlan,
+          'aria-label': `${fmtDow.format(date)}, ${p.title}: ${text}`,
+        })
+        const tip = () => { const box = cell.getBoundingClientRect(); showTip(box.left + box.width / 2, box.top, lines) }
+        cell.addEventListener('pointerenter', tip)
+        cell.addEventListener('focus', tip)
+        cell.addEventListener('click', tip)
+        cell.addEventListener('pointerleave', hideTip)
+        cell.addEventListener('blur', hideTip)
+        cells.push({ cell, key, inPlan })
+      }
+      if (started) weekRows.push([`Week ${w + 1}`, fmtShort.format(addDays(firstMon, w * 7)), `${sessions} / 5`, walk ? 'Yes' : '–'])
+    }
+
+    // One tab stop for the whole grid; arrow keys move between days.
+    const usable = cells.filter((c) => c.inPlan)
+    const home = usable.find((c) => c.key === today) || usable[0]
+    if (home) home.cell.tabIndex = 0
+    const grid = h('div', {
+      class: 'heat', role: 'group', 'aria-label': 'Sessions by day. Use the arrow keys to move between days.',
+      onkeydown: (e) => {
+        const move = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 }[e.key]
+        if (!move) return
+        const i = cells.findIndex((c) => c.cell === document.activeElement)
+        const next = cells[i + move]
+        if (i < 0 || !next || !next.inPlan) return
+        e.preventDefault()
+        cells[i].cell.tabIndex = -1
+        next.cell.tabIndex = 0
+        next.cell.focus()
+      },
+    }, cells.map((c) => c.cell))
+
+    return card('Consistency',
+      h('p', { class: 'note', text: planned ? `${completed} of ${planned} planned gym sessions completed so far.` : 'Five gym sessions a week. Each square is one day of the plan.' }),
+      h('div', { class: 'heat-wrap' },
+        h('div', { class: 'heat-days', 'aria-hidden': 'true' }, ['M', '', 'W', '', 'F', '', 'S'].map((t) => h('span', { text: t }))),
+        grid),
+      h('div', { class: 'heat-axis', 'aria-hidden': 'true' }, h('span', { text: 'Week 1' }), h('span', { text: `Week ${weeks}` })),
+      h('ul', { class: 'legend' },
+        h('li', null, h('i'), 'Not logged or rest'),
+        h('li', null, h('i', { class: 'l1' }), 'Partly logged'),
+        h('li', null, h('i', { class: 'l2' }), 'Completed'),
+        h('li', null, h('i', { class: 'future' }), 'Upcoming')),
+      weekRows.length ? details('weeks', 'Show as table', table(['Week', 'From', 'Gym sessions', 'Recovery walk'], weekRows, [2])) : null)
+  }
+
+  /* ---------- Progress ---------- */
+
+  function submitBody() {
+    const d = ui.bodyDraft
+    const date = d.date || todayKey()
+    if (!isDateKey(date)) return 'Pick a valid date.'
+    if (date > todayKey()) return 'That date is in the future.'
+    const entry = { date }
+    for (const f of BODY_FIELDS) {
+      const text = (d[f.id] || '').trim()
+      if (!text) continue
+      const n = parseNum(text)
+      if (n == null || n < f.min || n > f.max) return `${f.label} should be a number between ${f.min} and ${f.max} ${f.unit}.`
+      entry[f.id] = n
+    }
+    if (d.photos) entry.photos = true
+    if (Object.keys(entry).length === 1) return 'Enter at least one measurement.'
+    const existing = state.body.find((b) => b.date === date)
+    if (existing) Object.assign(existing, entry)
+    else state.body.push(entry)
+    state.body.sort((a, b) => (a.date < b.date ? -1 : 1))
+    save()
+    ui.bodyDraft = { date }
+    toast(`Saved for ${fmtShort.format(fromKey(date))}`)
+    render()
+    return ''
+  }
+
+  function viewProgress() {
+    const body = state.body
+    const series = (f) => body.filter((b) => b[f] != null).map((b) => ({ key: b.date, v: b[f] }))
+    const due = dueList()
+    const dueOf = (f) => due.find((d) => d.field === f)
+
+    const tile = (f, label, unit, downIsGood, emptyText, base) => {
+      const pts = series(f)
+      const latest = pts[pts.length - 1]
+      let sub = emptyText
+      let good = false
+      if (latest) {
+        const from = base ?? pts[0].v
+        const diff = Math.round((latest.v - from) * 100) / 100
+        if (base == null && pts.length === 1) sub = 'First measurement'
+        else if (diff === 0) sub = base != null ? `Same as ${fmt(base)} ${unit} start` : 'No change yet'
+        else {
+          good = downIsGood ? diff < 0 : diff > 0
+          sub = `${diff < 0 ? '↓' : '↑'} ${fmt(Math.abs(diff))} ${unit} ${base != null ? `from ${fmt(base)} ${unit} start` : 'since first measurement'}`
+        }
+      }
+      return h('div', { class: 'tile' },
+        h('div', { class: 'tile-label', text: label }),
+        h('div', { class: 'tile-value' }, latest ? fmt(latest.v) : '–', h('small', { text: ` ${unit}` })),
+        h('div', { class: cx('tile-sub', good && 'good'), text: sub }),
+        h('div', { class: 'tile-sub', text: dueOf(f).status }))
+    }
+
+    const d = ui.bodyDraft
+    const err = h('p', { class: 'form-error', role: 'alert' })
+    const form = h('form', {
+      class: 'card', novalidate: true,
+      onsubmit: (e) => { e.preventDefault(); err.textContent = submitBody() },
+    },
+    h('h2', { text: 'Log measurements' }),
+    h('p', { class: 'note', text: 'Weigh yourself in the morning. Fill in only what you measured today.' }),
+    h('div', { class: 'form-grid' },
+      h('label', { class: 'field wide' }, h('span', { text: 'Date' }),
+        h('input', { type: 'date', max: todayKey(), value: d.date || todayKey(), dataset: { fk: 'body-date' }, oninput: (e) => { d.date = e.target.value } })),
+      BODY_FIELDS.map((f) => h('label', { class: 'field' }, h('span', { text: f.label }),
+        h('span', { class: 'num-field' },
+          h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', value: d[f.id] || '', dataset: { fk: `body-${f.id}` }, oninput: (e) => { d[f.id] = e.target.value } }),
+          h('span', { text: f.unit }))))),
+    h('label', { class: 'checkline' },
+      h('input', { type: 'checkbox', checked: Boolean(d.photos), dataset: { fk: 'body-photos' }, onchange: (e) => { d.photos = e.target.checked } }),
+      h('span', { text: 'Front, side and back photos taken' })),
+    err,
+    h('button', { type: 'submit', class: 'btn btn-primary btn-block', text: 'Save', dataset: { fk: 'body-save' } }))
+
+    const weightPts = series('weight')
+    const waistPts = series('waist')
+    const weekAgo = toKey(addDays(fromKey(todayKey()), -6))
+    const recent = weightPts.filter((p) => p.key >= weekAgo)
+    const avg = recent.length >= 2 ? recent.reduce((sum, p) => sum + p.v, 0) / recent.length : null
+
+    const weightCard = card('Body weight',
+      h('p', { class: 'note', text: `Kilograms. Target ${PLAN.weight.lo}–${PLAN.weight.hi} kg, a flexible guide.${avg != null ? ` 7-day average ${fmt(Math.round(avg * 10) / 10)} kg.` : ''}` }),
+      weightPts.length
+        ? lineChart({ label: 'Body weight', unit: 'kg', points: weightPts, minPad: 0.5, band: { lo: PLAN.weight.lo, hi: PLAN.weight.hi, label: `Target ${PLAN.weight.lo}–${PLAN.weight.hi} kg` } })
+        : h('p', { class: 'empty', text: 'No weigh-ins yet. Log your first one above.' }))
+
+    const waistCard = card('Waist',
+      h('p', { class: 'note', text: 'Centimetres, measured every two weeks.' }),
+      waistPts.length
+        ? lineChart({ label: 'Waist circumference', unit: 'cm', points: waistPts, minPad: 1 })
+        : h('p', { class: 'empty', text: 'No waist measurements yet.' }))
+
+    // Strength: the picker sits above the chart it controls.
+    const all = [...EX.values()]
+    if (!ui.strengthEx || !EX.has(ui.strengthEx)) ui.strengthEx = (all.find((e) => history(e.id).length) || all[0]).id
+    const pick = EX.get(ui.strengthEx)
+    const hist = history(pick.id)
+    const groups = PLAN.days.filter((p) => p.type === 'gym').map((p) => {
+      const mine = all.filter((e) => e.day === p.name)
+      return mine.length ? h('optgroup', { label: p.name }, mine.map((e) => h('option', { value: e.id, selected: e.id === pick.id, text: e.name }))) : null
+    })
+    const strengthUnit = pick.unit === 'sec' ? 's' : 'kg'
+    const strength = [
+      h('h2', { class: 'section-title', text: 'Strength' }),
+      h('label', { class: 'field' }, h('span', { text: 'Exercise' }),
+        h('select', { dataset: { fk: 'strength-ex' }, onchange: (e) => { ui.strengthEx = e.target.value; render() } }, groups)),
+      card(pick.name,
+        h('p', { class: 'note', text: pick.unit === 'sec' ? 'Longest hold per session, in seconds.' : 'Heaviest set per session, in kilograms.' }),
+        hist.length
+          ? [lineChart({ label: pick.name, unit: strengthUnit, points: hist, minPad: pick.unit === 'sec' ? 5 : 2.5 }),
+            details('strength', 'Show as table', table(['Date', 'Best', 'Sets'], hist.slice().reverse().map((p) => [fmtDow.format(fromKey(p.key)), `${fmt(p.v)} ${strengthUnit}`, p.note]), [1]))]
+          : h('p', { class: 'empty', text: 'Nothing logged for this exercise yet. Numbers appear here after your first session.' })),
+    ]
+
+    const schedule = card('Tracking schedule',
+      h('p', { class: 'note', text: PLAN.trackingIntro }),
+      table(['Measurement', 'Status'], due.map((x) => [
+        [x.label, h('span', { class: 'sub', text: x.freq })],
+        h('span', { class: cx('status', x.due && 'due'), text: x.status })]), [1]))
+
+    const cell = (v) => (v != null ? fmt(v) : '–')
+    const thisYear = todayKey().slice(0, 4)
+    const shortDate = (key) => (key.startsWith(thisYear) ? fmtShort : fmtFull).format(fromKey(key))
+    const shown = ui.showAllLog ? body.slice().reverse() : body.slice(-8).reverse()
+    const logTable = table(['Date', 'Weight', 'Waist', 'Chest', 'Arm', ''], shown.map((b) => [
+      [shortDate(b.date), b.photos && h('span', { class: 'sub', text: 'Photos taken' })],
+      cell(b.weight), cell(b.waist), cell(b.chest), cell(b.arm),
+      h('button', {
+        type: 'button', class: 'del-btn', text: '✕', 'aria-label': `Delete the entry for ${fmtFull.format(fromKey(b.date))}`, dataset: { fk: `del-${b.date}` },
+        onclick: () => {
+          if (!window.confirm(`Delete the measurements for ${fmtFull.format(fromKey(b.date))}?`)) return
+          state.body = state.body.filter((x) => x.date !== b.date)
+          save()
+          render()
+        },
+      })]), [1, 2, 3, 4])
+    logTable.classList.add('compact')
+    const log = card('All measurements',
+      body.length
+        ? [h('p', { class: 'note', text: 'Weight in kilograms, everything else in centimetres.' }),
+          logTable,
+          body.length > 8 && h('button', { type: 'button', class: 'link-btn', text: ui.showAllLog ? 'Show fewer' : `Show all ${body.length}`, dataset: { fk: 'log-more' }, onclick: () => { ui.showAllLog = !ui.showAllLog; render() } })]
+        : h('p', { class: 'empty', text: 'Your measurements will be listed here.' }))
+
+    return [
+      pageHead('Progress', weekLine(planInfo())),
+      h('section', { class: 'tiles', 'aria-label': 'Latest measurements' },
+        tile('weight', 'Body weight', 'kg', true, `Start ${PLAN.weight.start} kg`, PLAN.weight.start),
+        tile('waist', 'Waist', 'cm', true, 'Start 85–90 cm'),
+        tile('chest', 'Chest', 'cm', false, 'Not measured yet'),
+        tile('arm', 'Upper arm', 'cm', false, 'Not measured yet')),
+      form, schedule, weightCard, waistCard, strength, consistencyCard(), log,
+    ]
+  }
+
+  /* ---------- Plan ---------- */
+
+  function exportData() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }))
+    const a = h('a', { href: url, download: `lean-plan-backup-${todayKey()}.json` })
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 2000)
+    toast('Backup downloaded')
+  }
+
+  async function importData(file) {
+    if (!file) return
+    ui.importMsg = ''
+    let next = null
+    try {
+      if (file.size > 2_000_000) throw new Error('That file is too large to be a backup.')
+      let parsed
+      try { parsed = JSON.parse(await file.text()) } catch { throw new Error('That file could not be read as a backup.') }
+      next = sanitize(parsed, true)
+    } catch (err) {
+      ui.importMsg = `Not imported. ${err.message} Your current data is unchanged.`
+      return render()
+    }
+    if (!window.confirm('Replace everything saved in this browser with this backup?')) return
+    state = next
+    save()
+    applyTheme()
+    toast('Backup restored')
+    render()
+  }
+
+  function viewPlan() {
+    const info = planInfo()
+    const today = todayKey()
+    const todayIdx = weekdayIndex(fromKey(today))
+    const section = (id, node) => { node.dataset.sec = id; return node }
+    const jump = (id, text) => h('button', {
+      type: 'button', class: 'chip', text, dataset: { fk: `jump-${id}` },
+      onclick: () => root.querySelector(`[data-sec="${id}"]`)?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' }),
+    })
+
+    const months = h('ol', { class: 'months' }, PLAN.months.map((m, i) => {
+      const from = addMonths(info.start, i)
+      const to = addDays(addMonths(info.start, i + 1), -1)
+      const now = info.phase === 'during' && info.month === i
+      return h('li', { class: cx('card month', now && 'is-now') },
+        h('div', { class: 'month-head' }, h('span', { class: 'day-tag', text: `Month ${i + 1}` }), now && h('span', { class: 'pill pill-btn', text: 'Now' }),
+          h('span', { class: 'small', text: `${fmtShort.format(from)} to ${fmtShort.format(to)}` })),
+        h('h2', { text: m.name }),
+        h('ul', { class: 'exercises plain' }, m.items.map((text, j) => {
+          const id = `m${i + 1}-${j}`
+          return checkRow({ fk: id, checked: state.milestones[id], title: text, onToggle: (v) => { state.milestones[id] = v; save(); render() } })
+        })))
+    }))
+
+    const fileInput = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: (e) => { const f = e.target.files[0]; e.target.value = ''; importData(f) } })
+    const settings = section('settings', card('Settings and backup',
+      h('div', { class: 'setting' },
+        h('h3', { text: 'Start date' }),
+        h('p', { class: 'small', text: 'Week and month numbers are counted from this day.' }),
+        h('div', { class: 'row' }, h('label', { class: 'field grow' }, h('span', { text: 'First day of the plan' }),
+          h('input', {
+            type: 'date', value: state.startDate || today, dataset: { fk: 'set-start' },
+            onchange: (e) => {
+              if (!isDateKey(e.target.value)) return toast('Pick a valid date.')
+              state.startDate = e.target.value
+              save()
+              toast('Start date updated')
+              render()
+            },
+          })))),
+      h('div', { class: 'setting' },
+        h('h3', { text: 'Appearance' }),
+        h('fieldset', { class: 'seg', 'aria-label': 'Colour theme' }, [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([value, text]) => h('label', null,
+          h('input', { type: 'radio', name: 'theme', value, checked: state.theme === value, dataset: { fk: `theme-${value}` }, onchange: () => { state.theme = value; save(); applyTheme(); render() } }),
+          h('span', { text }))))),
+      h('div', { class: 'setting' },
+        h('h3', { text: 'Backup' }),
+        h('p', { class: 'small', text: 'Your logs are saved in this browser only, on this device. Export a backup now and then, and keep the file private: it holds your measurements.' }),
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'btn', text: 'Export backup', dataset: { fk: 'export' }, onclick: exportData }),
+          h('button', { type: 'button', class: 'btn', text: 'Import backup', dataset: { fk: 'import' }, onclick: () => fileInput.click() }),
+          fileInput),
+        h('p', { class: 'form-error', role: 'alert', text: ui.importMsg })),
+      h('div', { class: 'setting' },
+        h('h3', { text: 'Start over' }),
+        h('p', { class: 'small', text: 'Removes every tick, set and measurement saved in this browser.' }),
+        h('div', { class: 'row' }, h('button', {
+          type: 'button', class: 'btn btn-danger', text: 'Reset all data', dataset: { fk: 'reset' },
+          onclick: () => {
+            if (!window.confirm('Delete everything logged in this browser? Export a backup first if you want to keep it.')) return
+            state = blank()
+            ui.bodyDraft = { date: todayKey() }
+            ui.importMsg = ''
+            save()
+            applyTheme()
+            toast('All data removed')
+            render()
+          },
+        })))))
+
+    return [
+      pageHead('The Plan', weekLine(info)),
+      h('p', { class: 'lede', text: PLAN.title }),
+      h('div', { class: 'chips', role: 'group', 'aria-label': 'Jump to a section' },
+        jump('profile', 'Profile'), jump('schedule', 'Schedule'), jump('cardio', 'Cardio'), jump('months', 'Six months'), jump('rules', 'Rules'), jump('settings', 'Settings')),
+
+      section('profile', card('Starting profile',
+        h('dl', { class: 'kv' }, PLAN.profile.map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })])))),
+      card('Six-month objectives', list(PLAN.objectives),
+        h('p', { class: 'callout' }, h('strong', { text: `Indicative weight target: ${PLAN.weight.lo}–${PLAN.weight.hi} kg.` }), h('span', { text: PLAN.targetNote }))),
+
+      section('schedule', card('Weekly gym schedule',
+        table(['Day', 'Workout'], PLAN.days.map((p, i) => ({ cls: cx(p.key, i === todayIdx && 'is-now'), cells: [p.name, p.title] }))))),
+      card('Daily workout structure',
+        h('ol', { class: 'list' }, PLAN.structure.map(([name, dose]) => h('li', { text: `${name}: ${dose}.` }))),
+        h('h3', { text: 'Treadmill routine', style: { marginTop: '16px' } }),
+        table(['Duration', 'Speed'], PLAN.treadmill, [1]),
+        list(PLAN.treadmillNotes)),
+      rulesCard(),
+
+      section('cardio', card('Cardio programme',
+        table(['Day', 'Cardio'], PLAN.days.map((p, i) => ({ cls: cx(p.key, i === todayIdx && 'is-now'), cells: [p.name, p.cardio] }))),
+        h('h3', { text: 'Cardio guidelines', style: { marginTop: '16px' } }),
+        list(PLAN.cardioGuidelines))),
+
+      section('months', h('h2', { class: 'section-title', text: 'Six-month progression' })),
+      months,
+      card('Progressive overload example',
+        h('p', { class: 'note', text: PLAN.overload.intro }),
+        table(['Week', 'Weight', 'Repetitions'], PLAN.overload.rows, [1, 2]),
+        list(PLAN.overload.notes)),
+
+      section('rules', card('Rules for belly fat reduction', list(PLAN.bellyRules, true))),
+      card('Six-month success criteria',
+        h('p', { class: 'note', text: PLAN.criteriaIntro }),
+        h('ul', { class: 'exercises plain' }, PLAN.criteria.map((text, i) => {
+          const id = `c${i}`
+          return checkRow({ fk: id, checked: state.criteria[id], title: text, onToggle: (v) => { state.criteria[id] = v; save(); render() } })
+        })),
+        h('p', { class: 'callout' }, h('strong', { text: PLAN.ultimateGoal }))),
+      card('Final commitment',
+        h('p', { class: 'note', text: PLAN.commitment[0] }),
+        h('p', { class: 'commit', text: PLAN.commitment[1] }),
+        h('p', { text: PLAN.commitment[2] })),
+
+      settings,
+      h('footer', { class: 'foot', text: 'Progress is saved on this device.' }),
+    ]
+  }
+
+  /* ---------- Start ---------- */
+
+  const VIEWS = { today: viewToday, workout: viewWorkout, progress: viewProgress, plan: viewPlan }
+
+  for (const b of tabButtons) b.addEventListener('click', () => go(b.dataset.tab))
+  window.addEventListener('scroll', () => { hideTip(); for (const clear of clearers) clear() }, { passive: true })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip() })
+
+  // If the page stays open overnight, move on to the new day.
+  let knownToday = todayKey()
+  document.addEventListener('visibilitychange', () => {
+    const now = todayKey()
+    if (document.hidden || now === knownToday) return
+    if (ui.date === knownToday) ui.date = now
+    if (ui.bodyDraft.date === knownToday) ui.bodyDraft.date = now
+    knownToday = now
     render()
   })
+
+  applyTheme()
+  render()
+})()
 </script>
 </body>
 </html>
