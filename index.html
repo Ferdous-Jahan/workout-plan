@@ -450,9 +450,6 @@
   .form-error { min-height: 0; margin-top: 10px; color: var(--danger); font-size: 14px; font-weight: 500; }
   .form-error:empty { display: none; }
 
-  .checkline { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
-  .checkline input { width: 20px; height: 20px; accent-color: var(--text); }
-
   /* Date bar */
   .datebar { display: grid; gap: 10px; }
 
@@ -907,11 +904,16 @@
     weight: { start: 74, lo: 67, hi: 69 },
     targetNote: 'This is a flexible target, not a requirement. Waist reduction, muscle development and strength improvements are more important than scale weight alone.',
     structure: [
-      ['Treadmill jogging', '15 minutes'],
-      ['Dynamic warm-up', '2–3 minutes'],
-      ['Weight training', '40–50 minutes'],
-      ['Incline walking', '10 minutes if comfortable'],
-      ['Stretching', '3–5 minutes'],
+      { id: 'warm', title: 'Dynamic warm-up', dose: '2–3 minutes' },
+      { id: 'weights', title: 'Weight training', dose: '40–50 minutes' },
+      { id: 'jog', title: 'Treadmill jogging', dose: '15 minutes' },
+      { id: 'stretch', title: 'Stretching', dose: '3–5 minutes' },
+    ],
+    // Leg days swap the jog for this step.
+    legCardio: { id: 'incline', title: 'Incline walking', dose: '10 minutes' },
+    structureNotes: [
+      'All cardio comes after weight training.',
+      'On leg days, skip the jog and do incline walking only: 10 minutes.',
     ],
     treadmill: [
       ['3 minutes', '5 km/h'],
@@ -920,13 +922,12 @@
     ],
     treadmillNotes: [
       'Keep the treadmill flat initially.',
-      'On leg days, reduce jogging to 5–10 minutes if it affects your strength or recovery.',
     ],
     days: [
       {
         key: 'mon', name: 'Monday', short: 'Mon', type: 'gym', title: 'Chest + Triceps',
         focus: 'Chest development and stronger, defined triceps.',
-        cardio: '15-minute treadmill + optional 10-minute incline walk',
+        cardio: '15-minute treadmill jog after weights',
         exercises: [
           E('chest-press', 'Chest press machine', 3, 10, 12, true),
           E('incline-press-machine', 'Incline chest press machine', 3, 10, 12, true),
@@ -939,7 +940,7 @@
       {
         key: 'tue', name: 'Tuesday', short: 'Tue', type: 'gym', title: 'Back + Biceps',
         focus: 'Wider back, improved posture and stronger arms.',
-        cardio: '15-minute treadmill + optional 10-minute incline walk',
+        cardio: '15-minute treadmill jog after weights',
         exercises: [
           E('lat-pulldown', 'Lat pulldown', 3, 10, 12, true),
           E('cable-row', 'Seated cable row', 3, 10, 12, true),
@@ -952,7 +953,7 @@
       {
         key: 'wed', name: 'Wednesday', short: 'Wed', type: 'gym', title: 'Legs + Abs', leg: true,
         focus: 'Strong legs, core stability and abdominal strength.',
-        cardio: '5–10-minute easy warm-up + optional easy walking',
+        cardio: '10-minute incline walk after weights',
         exercises: [
           E('leg-press', 'Leg press', 3, 10, 12, true),
           E('leg-ext', 'Leg extension', 3, 12, 12),
@@ -966,7 +967,7 @@
       {
         key: 'thu', name: 'Thursday', short: 'Thu', type: 'gym', title: 'Shoulders + Chest',
         focus: 'Broader shoulders, upper chest and athletic V-shaped appearance.',
-        cardio: '15-minute treadmill + optional 10-minute incline walk',
+        cardio: '15-minute treadmill jog after weights',
         exercises: [
           E('shoulder-press', 'Shoulder press machine', 3, 10, 12, true),
           E('lateral-raise', 'Lateral raise machine', 3, 12, 15),
@@ -978,7 +979,7 @@
       {
         key: 'fri', name: 'Friday', short: 'Fri', type: 'gym', title: 'Legs + Arms + Abs', leg: true,
         focus: 'Balanced lower-body development, arms and core.',
-        cardio: '5–10-minute easy warm-up + optional easy walking',
+        cardio: '10-minute incline walk after weights',
         exercises: [
           E('hack-squat', 'Hack squat or leg press', 3, 10, 12, true),
           E('lying-curl', 'Lying leg curl', 3, 12, 12),
@@ -1021,7 +1022,7 @@
       { name: 'Fat-Loss Progress', items: ['Check waist measurements.', 'Review average body weight.', 'Adjust calories if necessary.', 'Maintain strength training.'] },
       { name: 'Muscle Development', items: ['Prioritise chest, shoulders and back.', 'Continue progressive overload.', 'Maintain balanced leg training.', 'Monitor recovery.'] },
       { name: 'Muscle Definition', items: ['Maintain a moderate calorie deficit if needed.', 'Continue resistance training.', 'Keep protein intake high.', 'Monitor waist reduction.'] },
-      { name: 'Transformation Assessment', items: ['Compare starting and current photographs.', 'Compare waist measurements.', 'Review strength improvements.', 'Evaluate body weight and energy.', 'Plan the next training phase.'] },
+      { name: 'Transformation Assessment', items: ['Compare waist measurements.', 'Review strength improvements.', 'Evaluate body weight and energy.', 'Plan the next training phase.'] },
     ],
     overload: {
       intro: 'Example: Chest press machine.',
@@ -1267,10 +1268,6 @@
             const v = num(src[f.id], [f.min, f.max], f.label)
             if (v != null) entry[f.id] = v
           }
-          if (src.photos !== undefined) {
-            if (typeof src.photos === 'boolean') { if (src.photos) entry.photos = true }
-            else fail('The measurement log contains an invalid entry.')
-          }
           if (Object.keys(entry).length > 1) byDate.set(entry.date, entry)
         }
         out.body = [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : 1))
@@ -1460,7 +1457,7 @@
   function lastBodyDate(field) {
     for (let i = state.body.length - 1; i >= 0; i--) {
       const v = state.body[i][field]
-      if (v != null && v !== false) return state.body[i].date
+      if (v != null) return state.body[i].date
     }
     return null
   }
@@ -1484,7 +1481,6 @@
       every('waist', 'Waist circumference', 'Every 2 weeks', (d) => addDays(d, 14)),
       every('chest', 'Chest circumference', 'Monthly', (d) => addMonths(d, 1)),
       every('arm', 'Upper-arm circumference', 'Monthly', (d) => addMonths(d, 1)),
-      every('photos', 'Front, side and back photos', 'Monthly', (d) => addMonths(d, 1)),
       { field: null, label: 'Gym strength', freq: 'Every workout', last: lastLift, due: false, status: lastLift ? `Last logged ${fmtShort.format(fromKey(lastLift))}` : 'Logged in Workout' },
     ]
   }
@@ -1621,15 +1617,8 @@
       strip)
   }
 
-  function flowSteps(p) {
-    return [
-      { id: 'jog', title: 'Treadmill jogging', dose: p.leg ? '5–10 minutes, easy' : '15 minutes' },
-      { id: 'warm', title: 'Dynamic warm-up', dose: '2–3 minutes' },
-      { id: 'weights', title: 'Weight training', dose: '40–50 minutes' },
-      { id: 'incline', title: p.leg ? 'Easy walking' : 'Incline walking', dose: p.leg ? 'Optional' : '10 minutes if comfortable' },
-      { id: 'stretch', title: 'Stretching', dose: '3–5 minutes' },
-    ]
-  }
+  // The day's session in order. Leg days swap the jog for an incline walk.
+  const flowSteps = (p) => PLAN.structure.map((step) => (step.id === 'jog' && p.leg ? PLAN.legCardio : step))
 
   function flowRow(key, step) {
     return checkRow({
@@ -1868,15 +1857,15 @@
         progressBar(c.done / c.total, 'Sets completed')),
       h('section', { class: 'card' },
         h('h2', { text: 'Warm-up' }),
-        h('p', { class: 'note', text: `Cardio today: ${p.cardio}.` }),
-        h('ul', { class: 'exercises plain' }, step('jog'), step('warm')),
-        details('treadmill', 'Treadmill routine',
-          table(['Duration', 'Speed'], PLAN.treadmill, [1]),
-          list(PLAN.treadmillNotes))),
+        h('ul', { class: 'exercises plain' }, step('warm'))),
       h('ol', { class: 'xlist', 'aria-label': 'Weight training' }, p.exercises.map((ex) => exerciseCard(key, ex))),
       h('section', { class: 'card' },
-        h('h2', { text: 'Finish' }),
-        h('ul', { class: 'exercises plain' }, step('incline'), step('stretch'))),
+        h('h2', { text: 'After weights' }),
+        h('p', { class: 'note', text: `Cardio today: ${p.cardio}.` }),
+        h('ul', { class: 'exercises plain' }, step(p.leg ? PLAN.legCardio.id : 'jog'), step('stretch')),
+        p.leg
+          ? details('cardio-guide', 'Cardio guidelines', list(PLAN.cardioGuidelines))
+          : details('treadmill', 'Treadmill routine', table(['Duration', 'Speed'], PLAN.treadmill, [1]), list(PLAN.treadmillNotes))),
       rulesCard())]
   }
 
@@ -2116,7 +2105,6 @@
       if (n == null || n < f.min || n > f.max) return `${f.label} should be a number between ${f.min} and ${f.max} ${f.unit}.`
       entry[f.id] = n
     }
-    if (d.photos) entry.photos = true
     if (Object.keys(entry).length === 1) return 'Enter at least one measurement.'
     const existing = state.body.find((b) => b.date === date)
     if (existing) Object.assign(existing, entry)
@@ -2172,9 +2160,6 @@
         h('span', { class: 'num-field' },
           h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', value: d[f.id] || '', dataset: { fk: `body-${f.id}` }, oninput: (e) => { d[f.id] = e.target.value } }),
           h('span', { text: f.unit }))))),
-    h('label', { class: 'checkline' },
-      h('input', { type: 'checkbox', checked: Boolean(d.photos), dataset: { fk: 'body-photos' }, onchange: (e) => { d.photos = e.target.checked } }),
-      h('span', { text: 'Front, side and back photos taken' })),
     err,
     h('button', { type: 'submit', class: 'btn btn-primary btn-block', text: 'Save', dataset: { fk: 'body-save' } }))
 
@@ -2229,7 +2214,7 @@
     const shortDate = (key) => (key.startsWith(thisYear) ? fmtShort : fmtFull).format(fromKey(key))
     const shown = ui.showAllLog ? body.slice().reverse() : body.slice(-8).reverse()
     const logTable = table(['Date', 'Weight', 'Waist', 'Chest', 'Arm', ''], shown.map((b) => [
-      [shortDate(b.date), b.photos && h('span', { class: 'sub', text: 'Photos taken' })],
+      shortDate(b.date),
       cell(b.weight), cell(b.waist), cell(b.chest), cell(b.arm),
       h('button', {
         type: 'button', class: 'del-btn', text: '✕', 'aria-label': `Delete the entry for ${fmtFull.format(fromKey(b.date))}`, dataset: { fk: `del-${b.date}` },
@@ -2376,7 +2361,8 @@
       section('schedule', card('Weekly gym schedule',
         table(['Day', 'Workout'], PLAN.days.map((p, i) => ({ cls: cx(p.key, i === todayIdx && 'is-now'), cells: [p.name, p.title] }))))),
       card('Daily workout structure',
-        h('ol', { class: 'list' }, PLAN.structure.map(([name, dose]) => h('li', { text: `${name}: ${dose}.` }))),
+        h('ol', { class: 'list' }, PLAN.structure.map((x) => h('li', { text: `${x.title}: ${x.dose}.` }))),
+        list(PLAN.structureNotes),
         h('h3', { text: 'Treadmill routine', style: { marginTop: '16px' } }),
         table(['Duration', 'Speed'], PLAN.treadmill, [1]),
         list(PLAN.treadmillNotes)),

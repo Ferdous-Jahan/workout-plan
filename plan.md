@@ -45,11 +45,14 @@ This is a flexible target, not a requirement. Waist reduction, muscle developmen
 
 ## Daily Workout Structure
 
-1. Treadmill jogging: 15 minutes.
-2. Dynamic warm-up: 2–3 minutes.
-3. Weight training: 40–50 minutes.
-4. Incline walking: 10 minutes if comfortable.
-5. Stretching: 3–5 minutes.
+1. Dynamic warm-up: 2–3 minutes.
+2. Weight training: 40–50 minutes.
+3. Treadmill jogging: 15 minutes.
+4. Stretching: 3–5 minutes.
+
+All cardio comes after weight training.
+
+On leg days, skip the jog and do incline walking only: 10 minutes.
 
 ### Treadmill Routine
 
@@ -60,8 +63,6 @@ This is a flexible target, not a requirement. Waist reduction, muscle developmen
 | 2 minutes | 5 km/h |
 
 Keep the treadmill flat initially.
-
-On leg days, reduce jogging to 5–10 minutes if it affects your strength or recovery.
 
 ---
 
@@ -150,11 +151,11 @@ On leg days, reduce jogging to 5–10 minutes if it affects your strength or rec
 
 | Day | Cardio |
 |---|---|
-| Monday | 15-minute treadmill + optional 10-minute incline walk |
-| Tuesday | 15-minute treadmill + optional 10-minute incline walk |
-| Wednesday | 5–10-minute easy warm-up + optional easy walking |
-| Thursday | 15-minute treadmill + optional 10-minute incline walk |
-| Friday | 5–10-minute easy warm-up + optional easy walking |
+| Monday | 15-minute treadmill jog after weights |
+| Tuesday | 15-minute treadmill jog after weights |
+| Wednesday | 10-minute incline walk after weights |
+| Thursday | 15-minute treadmill jog after weights |
+| Friday | 10-minute incline walk after weights |
 | Saturday | 30–40 minutes brisk walking or cycling |
 | Sunday | Rest |
 
@@ -260,7 +261,6 @@ Supplements are optional. You can achieve your goals through ordinary food.
 - Monitor waist reduction.
 
 ## Month 6 – Transformation Assessment
-- Compare starting and current photographs.
 - Compare waist measurements.
 - Review strength improvements.
 - Evaluate body weight and energy.
@@ -295,7 +295,6 @@ Measure your progress consistently.
 | Waist circumference | Every 2 weeks |
 | Chest circumference | Monthly |
 | Upper-arm circumference | Monthly |
-| Front, side and back photos | Monthly |
 | Gym strength | Every workout |
 
 ### Daily Checklist
