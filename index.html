@@ -262,6 +262,8 @@
   }
 
   .swap { display: grid; gap: 4px; margin-top: 14px; }
+
+  .clear-day { display: grid; justify-items: center; gap: 6px; padding: 4px 0; text-align: center; }
   .swap .small { margin-top: 2px; }
 
   .daywrap { display: grid; gap: 16px; }
@@ -1955,11 +1957,40 @@
 
   const rulesCard = () => card('Weight training rules', list(PLAN.rules))
 
+  function dayHasLog(key) {
+    const day = state.days[key]
+    if (!day) return false
+    return Boolean(day.session)
+      || Object.keys(day.habits || {}).length > 0
+      || Object.values(day.flow || {}).some(Boolean)
+      || Object.values(day.sets || {}).some((list) => list.some(hasNumbers))
+  }
+
+  // Removes everything logged on one date. Other days and measurements are untouched.
+  function clearDayButton(key) {
+    if (!dayHasLog(key)) return null
+    const when = fmtLong.format(fromKey(key))
+    return h('div', { class: 'clear-day' },
+      h('button', {
+        type: 'button', class: 'btn btn-danger', text: 'Clear this day', dataset: { fk: 'clear-day' },
+        'aria-label': `Clear everything logged on ${when}`,
+        onclick: () => {
+          const swap = isSwapped(key) ? ', and puts back the planned session' : ''
+          if (!window.confirm(`Clear everything logged on ${when}? This removes its sets, session ticks and checklist ticks${swap}. It cannot be undone.`)) return
+          delete state.days[key]
+          save()
+          toast(`Cleared ${fmtShort.format(fromKey(key))}`)
+          render(`wd-${weekdayIndex(fromKey(key))}`)
+        },
+      }),
+      h('p', { class: 'small', text: 'Removes this date\u2019s sets, ticks and session swap. Other days and measurements stay.' }))
+  }
+
   function viewWorkout() {
     const key = ui.date
     const p = dayPlan(key)
     const head = [pageHead('Workout', weekLine(planInfo())), dateBar()]
-    if (p.type !== 'gym') return [...head, sessionCard(key), p.type === 'recovery' && card('Cardio guidelines', list(PLAN.cardioGuidelines))]
+    if (p.type !== 'gym') return [...head, sessionCard(key), p.type === 'recovery' && card('Cardio guidelines', list(PLAN.cardioGuidelines)), clearDayButton(key)]
 
     const c = setCounts(key)
     const steps = flowSteps(p)
@@ -1981,6 +2012,7 @@
         p.leg
           ? details('cardio-guide', 'Cardio guidelines', list(PLAN.cardioGuidelines))
           : details('treadmill', 'Treadmill routine', table(['Duration', 'Speed'], PLAN.treadmill, [1]), list(PLAN.treadmillNotes))),
+      clearDayButton(key),
       rulesCard())]
   }
 
