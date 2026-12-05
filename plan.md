@@ -10,7 +10,8 @@
 | Weight | 74 kg |
 | Waist | 35 in |
 | Main concern | Lower belly and waist fat |
-| Chest | Normal |
+| Chest | 38.5 in |
+| Upper arm | 13 in |
 | Gym frequency | 5 days per week |
 | Cardio ability | 15 minutes at 8–9 km/h |
 | Preferred physique | Lean athletic, defined muscles and flatter stomach |

@@ -894,7 +894,8 @@
       ['Weight', '74 kg'],
       ['Waist', '35 in'],
       ['Main concern', 'Lower belly and waist fat'],
-      ['Chest', 'Normal'],
+      ['Chest', '38.5 in'],
+      ['Upper arm', '13 in'],
       ['Gym frequency', '5 days per week'],
       ['Cardio ability', '15 minutes at 8–9 km/h'],
       ['Preferred physique', 'Lean athletic, defined muscles and flatter stomach'],
@@ -909,7 +910,8 @@
       'Improve cardiovascular fitness.',
     ],
     weight: { start: 74, lo: 67, hi: 69 },
-    waistStart: 35,
+    // Starting lengths in inches, used as the baseline on the Progress tiles.
+    bodyStart: { waist: 35, chest: 38.5, arm: 13 },
     targetNote: 'This is a flexible target, not a requirement. Waist reduction, muscle development and strength improvements are more important than scale weight alone.',
     structure: [
       { id: 'warm', title: 'Dynamic warm-up', dose: '2–3 minutes' },
@@ -2390,9 +2392,9 @@
       pageHead('Progress', weekLine(planInfo())),
       h('section', { class: 'tiles', 'aria-label': 'Latest measurements' },
         tile('weight', 'Body weight', 'kg', true, `Start ${PLAN.weight.start} kg`, PLAN.weight.start),
-        tile('waist', 'Waist', 'in', true, `Start ${PLAN.waistStart} in`, PLAN.waistStart),
-        tile('chest', 'Chest', 'in', false, 'Not measured yet'),
-        tile('arm', 'Upper arm', 'in', false, 'Not measured yet')),
+        tile('waist', 'Waist', 'in', true, `Start ${PLAN.bodyStart.waist} in`, PLAN.bodyStart.waist),
+        tile('chest', 'Chest', 'in', false, `Start ${PLAN.bodyStart.chest} in`, PLAN.bodyStart.chest),
+        tile('arm', 'Upper arm', 'in', false, `Start ${PLAN.bodyStart.arm} in`, PLAN.bodyStart.arm)),
       form, schedule, weightCard, waistCard, strength, consistencyCard(), log,
     ]
   }
