@@ -877,6 +877,8 @@
 
   // E(id, name, sets, lowest reps, highest reps, larger exercise?, unit)
   const E = (id, name, sets, lo, hi, big = false, unit = 'reps') => ({ id, name, sets, lo, hi, big, unit })
+  // T(id, text): a tickable milestone or success criterion.
+  const T = (id, text) => ({ id, text })
 
   const PLAN = {
     title: '6-Month Lean Athletic Body Transformation Plan',
@@ -1016,13 +1018,47 @@
       'Reduce cardio if it negatively affects your leg workouts.',
       'Aim for 8,000–10,000 daily steps.',
     ],
+    // Each tickable item has a permanent id; ticks are saved against it, so items
+    // can be added, removed or reordered without moving anyone's ticks. Give a new
+    // item a new id, and never reuse an old one.
     months: [
-      { name: 'Foundation', items: ['Establish the five-day routine.', 'Learn correct machine techniques.', 'Start tracking weights and repetitions.', 'Establish consistent nutrition.', 'Build recovery habits.'] },
-      { name: 'Strength Development', items: ['Gradually increase machine resistance.', 'Improve repetitions and technique.', 'Maintain daily protein intake.', 'Continue consistent cardio.'] },
-      { name: 'Fat-Loss Progress', items: ['Check waist measurements.', 'Review average body weight.', 'Adjust calories if necessary.', 'Maintain strength training.'] },
-      { name: 'Muscle Development', items: ['Prioritise chest, shoulders and back.', 'Continue progressive overload.', 'Maintain balanced leg training.', 'Monitor recovery.'] },
-      { name: 'Muscle Definition', items: ['Maintain a moderate calorie deficit if needed.', 'Continue resistance training.', 'Keep protein intake high.', 'Monitor waist reduction.'] },
-      { name: 'Transformation Assessment', items: ['Compare waist measurements.', 'Review strength improvements.', 'Evaluate body weight and energy.', 'Plan the next training phase.'] },
+      { name: 'Foundation', items: [
+        T('m1-routine', 'Establish the five-day routine.'),
+        T('m1-technique', 'Learn correct machine techniques.'),
+        T('m1-tracking', 'Start tracking weights and repetitions.'),
+        T('m1-nutrition', 'Establish consistent nutrition.'),
+        T('m1-recovery', 'Build recovery habits.'),
+      ] },
+      { name: 'Strength Development', items: [
+        T('m2-resistance', 'Gradually increase machine resistance.'),
+        T('m2-technique', 'Improve repetitions and technique.'),
+        T('m2-protein', 'Maintain daily protein intake.'),
+        T('m2-cardio', 'Continue consistent cardio.'),
+      ] },
+      { name: 'Fat-Loss Progress', items: [
+        T('m3-waist', 'Check waist measurements.'),
+        T('m3-weight', 'Review average body weight.'),
+        T('m3-calories', 'Adjust calories if necessary.'),
+        T('m3-strength', 'Maintain strength training.'),
+      ] },
+      { name: 'Muscle Development', items: [
+        T('m4-upper', 'Prioritise chest, shoulders and back.'),
+        T('m4-overload', 'Continue progressive overload.'),
+        T('m4-legs', 'Maintain balanced leg training.'),
+        T('m4-recovery', 'Monitor recovery.'),
+      ] },
+      { name: 'Muscle Definition', items: [
+        T('m5-deficit', 'Maintain a moderate calorie deficit if needed.'),
+        T('m5-resistance', 'Continue resistance training.'),
+        T('m5-protein', 'Keep protein intake high.'),
+        T('m5-waist', 'Monitor waist reduction.'),
+      ] },
+      { name: 'Transformation Assessment', items: [
+        T('m6-waist', 'Compare waist measurements.'),
+        T('m6-strength', 'Review strength improvements.'),
+        T('m6-energy', 'Evaluate body weight and energy.'),
+        T('m6-next', 'Plan the next training phase.'),
+      ] },
     ],
     overload: {
       intro: 'Example: Chest press machine.',
@@ -1051,15 +1087,15 @@
     ],
     criteriaIntro: 'By the end of six months, aim to achieve:',
     criteria: [
-      'Reduced waist circumference.',
-      'Flatter-looking stomach.',
-      'Better chest and shoulder definition.',
-      'Stronger back and arms.',
-      'Stronger legs.',
-      'Improved core strength.',
-      'Better cardiovascular endurance.',
-      'Increased strength on gym machines.',
-      'Improved overall fitness.',
+      T('c-waist', 'Reduced waist circumference.'),
+      T('c-stomach', 'Flatter-looking stomach.'),
+      T('c-chest-shoulders', 'Better chest and shoulder definition.'),
+      T('c-back-arms', 'Stronger back and arms.'),
+      T('c-legs', 'Stronger legs.'),
+      T('c-core', 'Improved core strength.'),
+      T('c-cardio', 'Better cardiovascular endurance.'),
+      T('c-machines', 'Increased strength on gym machines.'),
+      T('c-fitness', 'Improved overall fitness.'),
     ],
     ultimateGoal: 'The ultimate goal is a lean, athletic, balanced physique — not simply a lower number on the weighing scale.',
     commitment: [
@@ -1081,6 +1117,23 @@
     { id: 'arm', label: 'Upper arm', unit: 'cm', min: 15, max: 80 },
   ]
   const LIMIT = { w: [0, 500], reps: [0, 200], sec: [0, 3600] }
+  const MILESTONE_IDS = new Set(PLAN.months.flatMap((m) => m.items.map((x) => x.id)))
+  const CRITERIA_IDS = new Set(PLAN.criteria.map((x) => x.id))
+
+  // Version 1 saved ticks by position ("m6-0" = Month 6, first item; "c3" = fourth
+  // criterion). These lists freeze that order so version 1 saves and backups land
+  // on the right items. They describe the past: never edit them.
+  const V1_MILESTONES = [
+    ['m1-routine', 'm1-technique', 'm1-tracking', 'm1-nutrition', 'm1-recovery'],
+    ['m2-resistance', 'm2-technique', 'm2-protein', 'm2-cardio'],
+    ['m3-waist', 'm3-weight', 'm3-calories', 'm3-strength'],
+    ['m4-upper', 'm4-overload', 'm4-legs', 'm4-recovery'],
+    ['m5-deficit', 'm5-resistance', 'm5-protein', 'm5-waist'],
+    ['m6-waist', 'm6-strength', 'm6-energy', 'm6-next'],
+  ]
+  const V1_CRITERIA = ['c-waist', 'c-stomach', 'c-chest-shoulders', 'c-back-arms', 'c-legs', 'c-core', 'c-cardio', 'c-machines', 'c-fitness']
+  const v1Milestone = (k) => { const m = /^m([1-6])-(\d)$/.exec(k); return m ? V1_MILESTONES[m[1] - 1][m[2]] : undefined }
+  const v1Criterion = (k) => { const m = /^c(\d)$/.exec(k); return m ? V1_CRITERIA[m[1]] : undefined }
 
   // Unique exercises, in the order they first appear in the week.
   const EX = new Map()
@@ -1181,12 +1234,12 @@
   /* ---------- State ---------- */
 
   const STORAGE_KEY = 'lean-plan-v1'
-  const blank = () => ({ v: 1, startDate: null, theme: 'auto', days: {}, body: [], milestones: {}, criteria: {} })
+  const blank = () => ({ v: 2, startDate: null, theme: 'auto', days: {}, body: [], milestones: {}, criteria: {} })
 
   // Rebuilds a clean state from untrusted input (localStorage or a backup file).
   // Unknown keys are dropped. With strict on, a wrong value rejects the whole file.
   function sanitize(raw, strict) {
-    if (!isObj(raw) || raw.v !== 1) throw new Error('This file is not a backup from this tracker.')
+    if (!isObj(raw) || (raw.v !== 1 && raw.v !== 2)) throw new Error('This file is not a backup from this tracker.')
     const fail = (msg) => { if (strict) throw new Error(msg) }
     const num = (v, [min, max], what) => {
       if (v === null || v === undefined) return null
@@ -1274,8 +1327,15 @@
       }
     }
 
-    out.milestones = flags(raw.milestones, (k) => /^m[1-6]-\d$/.test(k), 'The milestone list')
-    out.criteria = flags(raw.criteria, (k) => /^c\d$/.test(k), 'The success criteria list')
+    // Version 1 keys are positions; translate them to the permanent ids first.
+    const renamed = (src, rename) => {
+      if (raw.v !== 1 || !isObj(src)) return src
+      const res = {}
+      for (const k of Object.keys(src)) res[rename(k) ?? k] = src[k]
+      return res
+    }
+    out.milestones = flags(renamed(raw.milestones, v1Milestone), (k) => MILESTONE_IDS.has(k), 'The milestone list')
+    out.criteria = flags(renamed(raw.criteria, v1Criterion), (k) => CRITERIA_IDS.has(k), 'The success criteria list')
     return out
   }
 
@@ -2295,10 +2355,9 @@
         h('div', { class: 'month-head' }, h('span', { class: 'day-tag', text: `Month ${i + 1}` }), now && h('span', { class: 'pill pill-btn', text: 'Now' }),
           h('span', { class: 'small', text: `${fmtShort.format(from)} to ${fmtShort.format(to)}` })),
         h('h2', { text: m.name }),
-        h('ul', { class: 'exercises plain' }, m.items.map((text, j) => {
-          const id = `m${i + 1}-${j}`
-          return checkRow({ fk: id, checked: state.milestones[id], title: text, onToggle: (v) => { state.milestones[id] = v; save(); render() } })
-        })))
+        h('ul', { class: 'exercises plain' }, m.items.map(({ id, text }) => checkRow({
+          fk: id, checked: state.milestones[id], title: text, onToggle: (v) => { state.milestones[id] = v; save(); render() },
+        }))))
     }))
 
     const fileInput = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: (e) => { const f = e.target.files[0]; e.target.value = ''; importData(f) } })
@@ -2383,10 +2442,9 @@
       section('rules', card('Rules for belly fat reduction', list(PLAN.bellyRules, true))),
       card('Six-month success criteria',
         h('p', { class: 'note', text: PLAN.criteriaIntro }),
-        h('ul', { class: 'exercises plain' }, PLAN.criteria.map((text, i) => {
-          const id = `c${i}`
-          return checkRow({ fk: id, checked: state.criteria[id], title: text, onToggle: (v) => { state.criteria[id] = v; save(); render() } })
-        })),
+        h('ul', { class: 'exercises plain' }, PLAN.criteria.map(({ id, text }) => checkRow({
+          fk: id, checked: state.criteria[id], title: text, onToggle: (v) => { state.criteria[id] = v; save(); render() },
+        }))),
         h('p', { class: 'callout' }, h('strong', { text: PLAN.ultimateGoal }))),
       card('Final commitment',
         h('p', { class: 'note', text: PLAN.commitment[0] }),
