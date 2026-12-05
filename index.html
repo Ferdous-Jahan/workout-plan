@@ -1116,12 +1116,14 @@
   const HABIT_IDS = PLAN.habits.map((x) => x.id)
   const DAY_KEYS = PLAN.days.map((p) => p.key)
   const THEMES = ['auto', 'light', 'dark']
+  // Lengths are logged and saved in inches (centimetres before version 3).
   const BODY_FIELDS = [
     { id: 'weight', label: 'Body weight', unit: 'kg', min: 30, max: 250 },
-    { id: 'waist', label: 'Waist', unit: 'cm', min: 40, max: 200 },
-    { id: 'chest', label: 'Chest', unit: 'cm', min: 50, max: 200 },
-    { id: 'arm', label: 'Upper arm', unit: 'cm', min: 15, max: 80 },
+    { id: 'waist', label: 'Waist', unit: 'in', min: 15, max: 80 },
+    { id: 'chest', label: 'Chest', unit: 'in', min: 20, max: 80 },
+    { id: 'arm', label: 'Upper arm', unit: 'in', min: 6, max: 32 },
   ]
+  const cmToIn = (cm) => Math.round((cm / 2.54) * 100) / 100
   const LIMIT = { w: [0, 500], reps: [0, 200], sec: [0, 3600] }
   const MILESTONE_IDS = new Set(PLAN.months.flatMap((m) => m.items.map((x) => x.id)))
   const CRITERIA_IDS = new Set(PLAN.criteria.map((x) => x.id))
@@ -1240,12 +1242,12 @@
   /* ---------- State ---------- */
 
   const STORAGE_KEY = 'lean-plan-v1'
-  const blank = () => ({ v: 2, startDate: null, theme: 'auto', days: {}, body: [], milestones: {}, criteria: {} })
+  const blank = () => ({ v: 3, startDate: null, theme: 'auto', days: {}, body: [], milestones: {}, criteria: {} })
 
   // Rebuilds a clean state from untrusted input (localStorage or a backup file).
   // Unknown keys are dropped. With strict on, a wrong value rejects the whole file.
   function sanitize(raw, strict) {
-    if (!isObj(raw) || (raw.v !== 1 && raw.v !== 2)) throw new Error('This file is not a backup from this tracker.')
+    if (!isObj(raw) || ![1, 2, 3].includes(raw.v)) throw new Error('This file is not a backup from this tracker.')
     const fail = (msg) => { if (strict) throw new Error(msg) }
     const num = (v, [min, max], what) => {
       if (v === null || v === undefined) return null
@@ -1328,7 +1330,9 @@
           if (!isObj(src) || !isDateKey(src.date)) { fail('The measurement log contains an invalid entry.'); continue }
           const entry = { date: src.date }
           for (const f of BODY_FIELDS) {
-            const v = num(src[f.id], [f.min, f.max], f.label)
+            // Versions 1 and 2 saved lengths in centimetres.
+            const given = f.unit === 'in' && raw.v < 3 && typeof src[f.id] === 'number' ? cmToIn(src[f.id]) : src[f.id]
+            const v = num(given, [f.min, f.max], f.label)
             if (v != null) entry[f.id] = v
           }
           if (Object.keys(entry).length > 1) byDate.set(entry.date, entry)
@@ -2324,9 +2328,9 @@
         : h('p', { class: 'empty', text: 'No weigh-ins yet. Log your first one above.' }))
 
     const waistCard = card('Waist',
-      h('p', { class: 'note', text: 'Centimetres, measured every two weeks.' }),
+      h('p', { class: 'note', text: 'Inches, measured every two weeks.' }),
       waistPts.length
-        ? lineChart({ label: 'Waist circumference', unit: 'cm', points: waistPts, minPad: 1 })
+        ? lineChart({ label: 'Waist circumference', unit: 'in', points: waistPts, minPad: 0.5 })
         : h('p', { class: 'empty', text: 'No waist measurements yet.' }))
 
     // Strength: the picker sits above the chart it controls.
@@ -2376,7 +2380,7 @@
     logTable.classList.add('compact')
     const log = card('All measurements',
       body.length
-        ? [h('p', { class: 'note', text: 'Weight in kilograms, everything else in centimetres.' }),
+        ? [h('p', { class: 'note', text: 'Weight in kilograms, everything else in inches.' }),
           logTable,
           body.length > 8 && h('button', { type: 'button', class: 'link-btn', text: ui.showAllLog ? 'Show fewer' : `Show all ${body.length}`, dataset: { fk: 'log-more' }, onclick: () => { ui.showAllLog = !ui.showAllLog; render() } })]
         : h('p', { class: 'empty', text: 'Your measurements will be listed here.' }))
@@ -2385,9 +2389,9 @@
       pageHead('Progress', weekLine(planInfo())),
       h('section', { class: 'tiles', 'aria-label': 'Latest measurements' },
         tile('weight', 'Body weight', 'kg', true, `Start ${PLAN.weight.start} kg`, PLAN.weight.start),
-        tile('waist', 'Waist', 'cm', true, 'Start 85–90 cm'),
-        tile('chest', 'Chest', 'cm', false, 'Not measured yet'),
-        tile('arm', 'Upper arm', 'cm', false, 'Not measured yet')),
+        tile('waist', 'Waist', 'in', true, 'Start 33.5–35.4 in (85–90 cm)'),
+        tile('chest', 'Chest', 'in', false, 'Not measured yet'),
+        tile('arm', 'Upper arm', 'in', false, 'Not measured yet')),
       form, schedule, weightCard, waistCard, strength, consistencyCard(), log,
     ]
   }
