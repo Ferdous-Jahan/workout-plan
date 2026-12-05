@@ -8,7 +8,7 @@
 | Sex | Male |
 | Height | 165 cm (5 ft 5 in) |
 | Weight | 74 kg |
-| Waist | 85–90 cm |
+| Waist | 35 in |
 | Main concern | Lower belly and waist fat |
 | Chest | Normal |
 | Gym frequency | 5 days per week |
