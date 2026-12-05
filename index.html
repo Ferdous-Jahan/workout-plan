@@ -261,6 +261,9 @@
     gap: 16px;
   }
 
+  .swap { display: grid; gap: 4px; margin-top: 14px; }
+  .swap .small { margin-top: 2px; }
+
   .daywrap { display: grid; gap: 16px; }
   .daywrap > * { min-width: 0; }
 
@@ -1109,6 +1112,7 @@
   const PLAN_DAYS = PLAN_WEEKS * 7
   const FLOW_IDS = ['jog', 'warm', 'incline', 'stretch', 'recovery']
   const HABIT_IDS = PLAN.habits.map((x) => x.id)
+  const DAY_KEYS = PLAN.days.map((p) => p.key)
   const THEMES = ['auto', 'light', 'dark']
   const BODY_FIELDS = [
     { id: 'weight', label: 'Body weight', unit: 'kg', min: 30, max: 250 },
@@ -1283,6 +1287,10 @@
             flow: flags(src.flow, (k) => FLOW_IDS.includes(k), 'A session checklist'),
             sets: {},
           }
+          if (src.session !== undefined) {
+            if (DAY_KEYS.includes(src.session)) day.session = src.session
+            else fail('A swapped session is not one of the plan\u2019s days.')
+          }
           if (src.sets !== undefined) {
             if (!isObj(src.sets)) fail('A workout log has the wrong shape.')
             else {
@@ -1376,7 +1384,17 @@
 
   /* ---------- Reading the log ---------- */
 
-  const dayPlan = (key) => PLAN.days[weekdayIndex(fromKey(key))]
+  // The session the weekly schedule puts on a date, and the one actually done there.
+  // A day can swap in another day's session; its sets are then logged on that date.
+  const plannedPlan = (key) => PLAN.days[weekdayIndex(fromKey(key))]
+  const dayPlan = (key) => {
+    const swap = state.days[key]?.session
+    return (swap && PLAN.days.find((p) => p.key === swap)) || plannedPlan(key)
+  }
+  const isSwapped = (key) => dayPlan(key) !== plannedPlan(key)
+  // Only sets for the exercises of a day's session count. Sets left behind by
+  // swapping a session away are kept, and count again if it is swapped back.
+  const inSession = (key, exId) => dayPlan(key).exercises.some((ex) => ex.id === exId)
   const ensureDay = (key) => (state.days[key] ??= { habits: {}, flow: {}, sets: {} })
   const emptySet = () => ({ w: null, r: null, done: false })
 
@@ -1423,7 +1441,7 @@
     if (workoutDone(key)) return 'done'
     if (p.type === 'gym') {
       const flow = state.days[key]?.flow || {}
-      if (setCounts(key).done > 0 || FLOW_IDS.some((id) => flow[id])) return 'part'
+      if (setCounts(key).done > 0 || flowSteps(p).some((x) => flow[x.id])) return 'part'
     }
     return ''
   }
@@ -1437,7 +1455,7 @@
   function lastSession(exId, beforeKey) {
     const keys = dayKeys()
     for (let i = keys.length - 1; i >= 0; i--) {
-      if (keys[i] >= beforeKey) continue
+      if (keys[i] >= beforeKey || !inSession(keys[i], exId)) continue
       const list = state.days[keys[i]].sets?.[exId]
       if (list && list.some(hasNumbers)) return { key: keys[i], sets: list }
     }
@@ -1459,7 +1477,7 @@
     const out = []
     for (const key of dayKeys()) {
       const list = state.days[key].sets?.[exId]
-      if (!list) continue
+      if (!list || !inSession(key, exId)) continue
       const values = list.filter(Boolean).map((x) => (unit === 'sec' ? x.r : x.w)).filter((v) => v != null)
       if (values.length) out.push({ key, v: Math.max(...values), note: describeSets(unit, list) })
     }
@@ -1496,7 +1514,13 @@
     const today = todayKey()
     const mon = mondayOf(fromKey(today))
     let week = 0
-    for (let i = 0; i < 5; i++) if (workoutDone(toKey(addDays(mon, i)))) week++
+    let weekPlanned = 0
+    for (let i = 0; i < 7; i++) {
+      const key = toKey(addDays(mon, i))
+      if (dayPlan(key).type !== 'gym') continue
+      weekPlanned++
+      if (workoutDone(key)) week++
+    }
 
     let total = 0
     for (const key of dayKeys()) if (dayPlan(key).type === 'gym' && workoutDone(key)) total++
@@ -1511,7 +1535,7 @@
         else if (key !== today) break
       }
     }
-    return { week, total, streak }
+    return { week, weekPlanned, total, streak }
   }
 
   function lastBodyDate(field) {
@@ -1534,7 +1558,7 @@
     const from = toKey(mon)
     const to = toKey(addDays(mon, 6))
     const weighIns = state.body.filter((b) => b.weight != null && b.date >= from && b.date <= to).length
-    const keys = dayKeys().filter((k) => Object.values(state.days[k].sets || {}).some((list) => list.some(hasNumbers)))
+    const keys = dayKeys().filter((k) => Object.entries(state.days[k].sets || {}).some(([id, list]) => inSession(k, id) && list.some(hasNumbers)))
     const lastLift = keys[keys.length - 1] || null
     return [
       { field: 'weight', label: 'Morning body weight', freq: '3–4 times per week', last: lastBodyDate('weight'), due: weighIns < 3, status: `${weighIns} of 3–4 this week` },
@@ -1655,15 +1679,16 @@
     const sel = fromKey(ui.date)
     const mon = mondayOf(sel)
     const pick = (key) => { ui.date = key; render() }
-    const strip = h('div', { class: 'week' }, PLAN.days.map((p, i) => {
+    const strip = h('div', { class: 'week' }, PLAN.days.map((_, i) => {
       const d = addDays(mon, i)
       const key = toKey(d)
+      const p = dayPlan(key)
       const st = dayStatus(key)
-      const label = [fmtLong.format(d), key === today && 'today', p.title, st === 'done' && 'completed', st === 'part' && 'partly logged'].filter(Boolean).join(', ')
+      const label = [fmtLong.format(d), key === today && 'today', p.title, isSwapped(key) && 'swapped', st === 'done' && 'completed', st === 'part' && 'partly logged'].filter(Boolean).join(', ')
       return h('button', {
         type: 'button', class: cx('wd', p.key, key === ui.date && 'is-sel', key === today && 'is-today'),
         'aria-pressed': String(key === ui.date), 'aria-label': label, dataset: { fk: `wd-${i}` }, onclick: () => pick(key),
-      }, h('span', { class: 'wd-name', text: p.short }), h('span', { class: 'wd-num', text: String(d.getDate()) }), h('span', { class: cx('wd-dot', st) }))
+      }, h('span', { class: 'wd-name', text: PLAN.days[i].short }), h('span', { class: 'wd-num', text: String(d.getDate()) }), h('span', { class: cx('wd-dot', st) }))
     }))
     return h('section', { class: 'datebar', 'aria-label': 'Choose a day' },
       h('div', { class: 'datebar-top' },
@@ -1696,22 +1721,50 @@
     })
   }
 
-  function dayHead(p, count, unit) {
+  function dayHead(key, count, unit) {
     return h('div', { class: 'day-head' },
-      h('div', null, h('span', { class: 'day-tag', text: p.name }), h('h2', { class: 'big', text: p.title })),
+      h('div', null, h('span', { class: 'day-tag', text: plannedPlan(key).name }), h('h2', { class: 'big', text: dayPlan(key).title })),
       count && h('div', { class: 'progress' }, h('span', { class: 'progress-count', text: count }), unit))
+  }
+
+  function switchSession(key, nextKey) {
+    const current = dayPlan(key)
+    const next = PLAN.days.find((p) => p.key === nextKey)
+    if (!next || next === current) return
+    const keep = new Set(next.exercises.map((ex) => ex.id))
+    const hidden = current.exercises.filter((ex) => !keep.has(ex.id)).reduce((n, ex) => n + setsOf(key, ex).filter(hasNumbers).length, 0)
+    if (hidden && !window.confirm(`You have logged ${hidden} ${plural(hidden, 'set')} of ${current.title} on this day. Switching hides ${hidden === 1 ? 'it' : 'them'} and stops ${hidden === 1 ? 'it' : 'them'} counting. ${hidden === 1 ? 'It is' : 'They are'} kept and come${hidden === 1 ? 's' : ''} back if you switch back. Switch to ${next.title}?`)) return render()
+    const day = ensureDay(key)
+    if (next === plannedPlan(key)) delete day.session
+    else day.session = next.key
+    delete day.habits.workout
+    save()
+    toast(next === plannedPlan(key) ? 'Back to the planned session' : `Doing ${next.name}\u2019s session today`)
+    render('session-pick')
+  }
+
+  // Lets any date take another day's session, e.g. Monday's workout on a Saturday.
+  function sessionPicker(key) {
+    const planned = plannedPlan(key)
+    return h('div', { class: 'swap' },
+      h('label', { class: 'field' }, h('span', { text: 'Session' }),
+        h('select', { dataset: { fk: 'session-pick' }, onchange: (e) => switchSession(key, e.target.value) },
+          PLAN.days.map((p) => h('option', { value: p.key, selected: p === dayPlan(key), text: p === planned ? `${p.title} (planned)` : `${p.title} (${p.name})` })))),
+      isSwapped(key) && h('p', { class: 'small', text: `Swapped in for today\u2019s planned ${planned.type === 'gym' ? `${planned.title} session` : planned.title.toLowerCase()}.` }))
   }
 
   // The day's session at a glance. Used on Today, and on Workout for non-gym days.
   function sessionCard(key) {
     const p = dayPlan(key)
     if (p.type === 'rest') {
-      return h('section', { class: cx('day', p.key) }, dayHead(p),
-        h('p', { class: 'focus', text: 'No training today. Prioritise sleep and recovery.' }))
+      return h('section', { class: cx('day', p.key) }, dayHead(key),
+        h('p', { class: 'focus', text: 'No training today. Prioritise sleep and recovery.' }),
+        sessionPicker(key))
     }
     if (p.type === 'recovery') {
-      return h('section', { class: cx('day', p.key) }, dayHead(p),
-        h('ul', { class: 'exercises plain' }, flowRow(key, { id: 'recovery', title: 'Brisk walking or cycling', dose: '30–40 minutes' })))
+      return h('section', { class: cx('day', p.key) }, dayHead(key),
+        h('ul', { class: 'exercises plain' }, flowRow(key, { id: 'recovery', title: 'Brisk walking or cycling', dose: '30–40 minutes' })),
+        sessionPicker(key))
     }
     const c = setCounts(key)
     const steps = flowSteps(p)
@@ -1719,8 +1772,9 @@
     const allSets = c.done === c.total
     const done = steps.filter((x) => (x.id === 'weights' ? allSets : flow[x.id])).length
     return h('section', { class: cx('day', p.key) },
-      dayHead(p, `${done}/${steps.length}`, 'steps'),
+      dayHead(key, `${done}/${steps.length}`, 'steps'),
       h('p', { class: 'focus', text: p.focus }),
+      sessionPicker(key),
       progressBar(done / steps.length, 'Session progress'),
       h('ol', { class: 'exercises' }, steps.map((step) => (step.id === 'weights'
         ? h('li', { class: 'ex' }, h('button', { type: 'button', class: 'ex-link', dataset: { fk: 'open-weights' }, onclick: () => go('workout') },
@@ -1780,7 +1834,7 @@
       h('div', { class: 'tile-value' }, value, unit && h('small', { text: ` ${unit}` })),
       sub && h('div', { class: 'tile-sub', text: sub }))
     const stats = h('section', { class: 'tiles three', 'aria-label': 'Session totals' },
-      tile('This week', String(st.week), '/ 5', 'gym sessions'),
+      tile('This week', String(st.week), `/ ${st.weekPlanned}`, 'gym sessions'),
       tile('Streak', String(st.streak), null, `${plural(st.streak, 'session')} in a row`),
       tile('Completed', String(st.total), null, `${plural(st.total, 'session')} so far`))
 
@@ -1912,8 +1966,9 @@
     const step = (id) => flowRow(key, steps.find((x) => x.id === id))
     return [...head, h('div', { class: cx('daywrap', p.key) },
       h('section', { class: 'day' },
-        dayHead(p, `${c.done}/${c.total}`, 'sets'),
+        dayHead(key, `${c.done}/${c.total}`, 'sets'),
         h('p', { class: 'focus', text: p.focus }),
+        sessionPicker(key),
         progressBar(c.done / c.total, 'Sets completed')),
       h('section', { class: 'card' },
         h('h2', { text: 'Warm-up' }),
@@ -2078,12 +2133,13 @@
 
     for (let w = 0; w < weeks; w++) {
       let sessions = 0
+      let weekPlanned = 0
       let walk = false
       let started = false
       for (let d = 0; d < 7; d++) {
         const date = addDays(firstMon, w * 7 + d)
         const key = toKey(date)
-        const p = PLAN.days[d]
+        const p = dayPlan(key)
         const st = dayStatus(key)
         const inPlan = key >= startKey && key <= endKey
         const past = key <= today
@@ -2098,10 +2154,10 @@
         } else text = 'Not logged'
         if (inPlan && past) {
           started = true
-          if (p.type === 'gym') { planned++; if (st === 'done') { completed++; sessions++ } }
+          if (p.type === 'gym') { planned++; weekPlanned++; if (st === 'done') { completed++; sessions++ } }
           if (p.type === 'recovery' && st === 'done') walk = true
         }
-        const lines = [text, `${fmtDow.format(date)} · ${p.title}`]
+        const lines = [text, `${fmtDow.format(date)} · ${p.title}${isSwapped(key) ? ' (swapped)' : ''}`]
         const cell = h('button', {
           type: 'button', class: cx('hc', cls), tabIndex: -1, disabled: !inPlan,
           'aria-label': `${fmtDow.format(date)}, ${p.title}: ${text}`,
@@ -2114,7 +2170,7 @@
         cell.addEventListener('blur', hideTip)
         cells.push({ cell, key, inPlan })
       }
-      if (started) weekRows.push([`Week ${w + 1}`, fmtShort.format(addDays(firstMon, w * 7)), `${sessions} / 5`, walk ? 'Yes' : '–'])
+      if (started) weekRows.push([`Week ${w + 1}`, fmtShort.format(addDays(firstMon, w * 7)), `${sessions} / ${weekPlanned}`, walk ? 'Yes' : '–'])
     }
 
     // One tab stop for the whole grid; arrow keys move between days.
