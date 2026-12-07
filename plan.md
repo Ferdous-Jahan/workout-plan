@@ -82,6 +82,24 @@ Keep the treadmill flat initially.
 
 **Focus:** Chest development and stronger, defined triceps.
 
+### Dynamic Warm-Up (Before Weights)
+
+| Exercise | Duration / Reps |
+|---|---:|
+| Arm circles | 20 sec each direction |
+| Arm swings across chest | 30 sec |
+| Shoulder rolls | 15 reps |
+| Wall push-ups | 10 reps |
+| Light chest press machine | 1 easy set |
+
+### Post-Workout Stretching
+
+| Stretch | Duration |
+|---|---:|
+| Doorway chest stretch | 30 sec |
+| Overhead triceps stretch | 20–30 sec each arm |
+| Cross-body shoulder stretch | 20–30 sec each arm |
+
 ## TUESDAY – BACK + BICEPS
 
 | Exercise | Sets | Repetitions |
@@ -94,6 +112,25 @@ Keep the treadmill flat initially.
 | Hammer curls | 2 | 12 |
 
 **Focus:** Wider back, improved posture and stronger arms.
+
+### Dynamic Warm-Up (Before Weights)
+
+| Exercise | Duration / Reps |
+|---|---:|
+| Arm circles | 20 sec each direction |
+| Torso rotations | 20 reps |
+| Shoulder blade squeezes | 12 reps |
+| Cat-cow | 8 reps |
+| Light lat pulldown | 1 easy set |
+
+### Post-Workout Stretching
+
+| Stretch | Duration |
+|---|---:|
+| Child's pose | 30 sec |
+| Overhead lat stretch | 20–30 sec each side |
+| Biceps wall stretch | 20–30 sec each arm |
+| Cat-cow | 8–10 slow reps |
 
 ## WEDNESDAY – LEGS + ABS
 
@@ -109,6 +146,25 @@ Keep the treadmill flat initially.
 
 **Focus:** Strong legs, core stability and abdominal strength.
 
+### Dynamic Warm-Up (Before Weights)
+
+| Exercise | Duration / Reps |
+|---|---:|
+| Leg swings | 10 each leg |
+| Marching knee raises | 30 sec |
+| Bodyweight squats | 12 reps |
+| Reverse lunges | 6 each leg |
+| Calf raises | 15 reps |
+
+### Post-Workout Stretching
+
+| Stretch | Duration |
+|---|---:|
+| Quadriceps stretch | 20–30 sec each leg |
+| Hamstring stretch | 20–30 sec each leg |
+| Calf stretch | 20–30 sec each leg |
+| Gentle cobra stretch | 15–20 sec |
+
 ## THURSDAY – SHOULDERS + CHEST
 
 | Exercise | Sets | Repetitions |
@@ -120,6 +176,25 @@ Keep the treadmill flat initially.
 | Pec deck fly | 2 | 15 |
 
 **Focus:** Broader shoulders, upper chest and athletic V-shaped appearance.
+
+### Dynamic Warm-Up (Before Weights)
+
+| Exercise | Duration / Reps |
+|---|---:|
+| Arm circles | 20 sec each direction |
+| Arm swings | 30 sec |
+| Wall slides | 10 reps |
+| Shoulder blade squeezes | 12 reps |
+| Light shoulder press | 1 easy set |
+
+### Post-Workout Stretching
+
+| Stretch | Duration |
+|---|---:|
+| Doorway chest stretch | 30 sec |
+| Cross-body shoulder stretch | 20–30 sec each arm |
+| Overhead shoulder and triceps stretch | 20–30 sec each arm |
+| Child's pose | 30 sec |
 
 ## FRIDAY – LEGS + ARMS + ABS
 
@@ -135,6 +210,40 @@ Keep the treadmill flat initially.
 | Plank | 2 | 30–45 seconds |
 
 **Focus:** Balanced lower-body development, arms and core.
+
+### Dynamic Warm-Up (Before Weights)
+
+| Exercise | Duration / Reps |
+|---|---:|
+| Leg swings | 10 each leg |
+| Bodyweight squats | 10 reps |
+| Reverse lunges | 6 each leg |
+| Arm circles | 20 sec each direction |
+| Light leg press | 1 easy set |
+
+### Post-Workout Stretching
+
+| Stretch | Duration |
+|---|---:|
+| Quadriceps stretch | 20–30 sec each leg |
+| Hamstring stretch | 20–30 sec each leg |
+| Calf stretch | 20–30 sec each leg |
+| Overhead triceps stretch | 20–30 sec each arm |
+| Biceps wall stretch | 20–30 sec each arm |
+
+## SATURDAY – ACTIVE RECOVERY
+
+Optional:
+
+- 30–40 minutes comfortable walking or cycling.
+- Gentle full-body stretching.
+- Light mobility exercises.
+
+## SUNDAY – REST DAY
+
+- Allow your muscles to recover.
+- Optional gentle walking.
+- No compulsory gym workout.
 
 ### Weight Training Rules
 

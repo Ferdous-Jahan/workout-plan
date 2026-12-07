@@ -683,6 +683,33 @@
 
   .more { margin-top: 12px; border-top: 1px solid var(--line); }
   .more summary { padding: 12px 0 4px; font-weight: 600; font-size: 15px; cursor: pointer; }
+  .section-sub { margin-top: 16px; }
+
+  /* Read-only breakdown under a session step */
+  .routine { margin: -8px 0 12px 46px; }
+
+  .routine summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .routine summary::-webkit-details-marker { display: none; }
+  .routine summary::before { content: "\203A"; display: inline-block; width: 10px; font-size: 18px; line-height: 1; transition: transform 0.15s; }
+  .routine[open] summary::before { transform: rotate(90deg); }
+  .routine summary:hover { color: var(--text); }
+  .routine-intro { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .routine-list { margin: 4px 0 0; padding: 0 0 0 12px; border-left: 2px solid var(--line); list-style: none; }
+  .routine-list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 15px; }
+  .routine-list li + li { border-top: 1px solid var(--line); }
+  .routine-list li > span:first-child { flex: 1 1 0; min-width: 0; }
+  .routine-dose { flex: 0 1 auto; max-width: 50%; color: var(--muted); text-align: right; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -937,6 +964,18 @@
       {
         key: 'mon', name: 'Monday', short: 'Mon', type: 'gym', title: 'Chest + Triceps',
         focus: 'Chest development and stronger, defined triceps.',
+        warmup: [
+          ['Arm circles', '20 sec each direction'],
+          ['Arm swings across chest', '30 sec'],
+          ['Shoulder rolls', '15 reps'],
+          ['Wall push-ups', '10 reps'],
+          ['Light chest press machine', '1 easy set'],
+        ],
+        stretch: [
+          ['Doorway chest stretch', '30 sec'],
+          ['Overhead triceps stretch', '20–30 sec each arm'],
+          ['Cross-body shoulder stretch', '20–30 sec each arm'],
+        ],
         cardio: '15-minute treadmill jog after weights',
         exercises: [
           E('chest-press', 'Chest press machine', 3, 10, 12, true),
@@ -950,6 +989,19 @@
       {
         key: 'tue', name: 'Tuesday', short: 'Tue', type: 'gym', title: 'Back + Biceps',
         focus: 'Wider back, improved posture and stronger arms.',
+        warmup: [
+          ['Arm circles', '20 sec each direction'],
+          ['Torso rotations', '20 reps'],
+          ['Shoulder blade squeezes', '12 reps'],
+          ['Cat-cow', '8 reps'],
+          ['Light lat pulldown', '1 easy set'],
+        ],
+        stretch: [
+          ['Child’s pose', '30 sec'],
+          ['Overhead lat stretch', '20–30 sec each side'],
+          ['Biceps wall stretch', '20–30 sec each arm'],
+          ['Cat-cow', '8–10 slow reps'],
+        ],
         cardio: '15-minute treadmill jog after weights',
         exercises: [
           E('lat-pulldown', 'Lat pulldown', 3, 10, 12, true),
@@ -963,6 +1015,19 @@
       {
         key: 'wed', name: 'Wednesday', short: 'Wed', type: 'gym', title: 'Legs + Abs', leg: true,
         focus: 'Strong legs, core stability and abdominal strength.',
+        warmup: [
+          ['Leg swings', '10 each leg'],
+          ['Marching knee raises', '30 sec'],
+          ['Bodyweight squats', '12 reps'],
+          ['Reverse lunges', '6 each leg'],
+          ['Calf raises', '15 reps'],
+        ],
+        stretch: [
+          ['Quadriceps stretch', '20–30 sec each leg'],
+          ['Hamstring stretch', '20–30 sec each leg'],
+          ['Calf stretch', '20–30 sec each leg'],
+          ['Gentle cobra stretch', '15–20 sec'],
+        ],
         cardio: '10-minute incline walk after weights',
         exercises: [
           E('leg-press', 'Leg press', 3, 10, 12, true),
@@ -977,6 +1042,19 @@
       {
         key: 'thu', name: 'Thursday', short: 'Thu', type: 'gym', title: 'Shoulders + Chest',
         focus: 'Broader shoulders, upper chest and athletic V-shaped appearance.',
+        warmup: [
+          ['Arm circles', '20 sec each direction'],
+          ['Arm swings', '30 sec'],
+          ['Wall slides', '10 reps'],
+          ['Shoulder blade squeezes', '12 reps'],
+          ['Light shoulder press', '1 easy set'],
+        ],
+        stretch: [
+          ['Doorway chest stretch', '30 sec'],
+          ['Cross-body shoulder stretch', '20–30 sec each arm'],
+          ['Overhead shoulder and triceps stretch', '20–30 sec each arm'],
+          ['Child’s pose', '30 sec'],
+        ],
         cardio: '15-minute treadmill jog after weights',
         exercises: [
           E('shoulder-press', 'Shoulder press machine', 3, 10, 12, true),
@@ -989,6 +1067,20 @@
       {
         key: 'fri', name: 'Friday', short: 'Fri', type: 'gym', title: 'Legs + Arms + Abs', leg: true,
         focus: 'Balanced lower-body development, arms and core.',
+        warmup: [
+          ['Leg swings', '10 each leg'],
+          ['Bodyweight squats', '10 reps'],
+          ['Reverse lunges', '6 each leg'],
+          ['Arm circles', '20 sec each direction'],
+          ['Light leg press', '1 easy set'],
+        ],
+        stretch: [
+          ['Quadriceps stretch', '20–30 sec each leg'],
+          ['Hamstring stretch', '20–30 sec each leg'],
+          ['Calf stretch', '20–30 sec each leg'],
+          ['Overhead triceps stretch', '20–30 sec each arm'],
+          ['Biceps wall stretch', '20–30 sec each arm'],
+        ],
         cardio: '10-minute incline walk after weights',
         exercises: [
           E('hack-squat', 'Hack squat or leg press', 3, 10, 12, true),
@@ -1004,10 +1096,21 @@
       {
         key: 'sat', name: 'Saturday', short: 'Sat', type: 'recovery', title: 'Active recovery / Walking',
         cardio: '30–40 minutes brisk walking or cycling', exercises: [],
+        notesIntro: 'Optional:',
+        notes: [
+          '30–40 minutes comfortable walking or cycling.',
+          'Gentle full-body stretching.',
+          'Light mobility exercises.',
+        ],
       },
       {
         key: 'sun', name: 'Sunday', short: 'Sun', type: 'rest', title: 'Complete Rest',
         cardio: 'Rest', exercises: [],
+        notes: [
+          'Allow your muscles to recover.',
+          'Optional gentle walking.',
+          'No compulsory gym workout.',
+        ],
       },
     ],
     rules: [
@@ -1714,8 +1817,28 @@
   // The day's session in order. Leg days swap the jog for an incline walk.
   const flowSteps = (p) => PLAN.structure.map((step) => (step.id === 'jog' && p.leg ? PLAN.legCardio : step))
 
+  // The breakdown shown under a session step. Read-only: only the step itself is ticked.
+  function routine(key, stepId) {
+    const p = dayPlan(key)
+    const open = (id) => ({ class: 'routine', open: Boolean(ui.open[id]), ontoggle: (e) => { ui.open[id] = e.target.open } })
+    const rows = stepId === 'warm' ? p.warmup : stepId === 'stretch' ? p.stretch : null
+    if (rows) {
+      const id = `routine-${stepId}`
+      return h('details', open(id),
+        h('summary', { dataset: { fk: id }, text: stepId === 'warm' ? `${rows.length} warm-up exercises` : `${rows.length} stretches` }),
+        h('ul', { class: 'routine-list' }, rows.map(([name, dose]) => h('li', null, h('span', { text: name }), h('span', { class: 'routine-dose', text: dose })))))
+    }
+    if (stepId === 'recovery' && p.notes) {
+      return h('details', open('routine-recovery'),
+        h('summary', { dataset: { fk: 'routine-recovery' }, text: 'Recovery options' }),
+        h('p', { class: 'routine-intro', text: p.notesIntro }),
+        h('ul', { class: 'routine-list' }, p.notes.map((t) => h('li', null, h('span', { text: t })))))
+    }
+    return null
+  }
+
   function flowRow(key, step) {
-    return checkRow({
+    const row = checkRow({
       fk: `flow-${step.id}`,
       checked: state.days[key]?.flow?.[step.id],
       title: step.title,
@@ -1728,6 +1851,9 @@
         render()
       },
     })
+    const more = routine(key, step.id)
+    if (more) row.append(more)
+    return row
   }
 
   function dayHead(key, count, unit) {
@@ -1767,7 +1893,7 @@
     const p = dayPlan(key)
     if (p.type === 'rest') {
       return h('section', { class: cx('day', p.key) }, dayHead(key),
-        h('p', { class: 'focus', text: 'No training today. Prioritise sleep and recovery.' }),
+        h('ul', { class: 'list' }, (p.notes || []).map((t) => h('li', { text: t }))),
         sessionPicker(key))
     }
     if (p.type === 'recovery') {
@@ -2514,6 +2640,16 @@
 
       section('schedule', card('Weekly gym schedule',
         table(['Day', 'Workout'], PLAN.days.map((p, i) => ({ cls: cx(p.key, i === todayIdx && 'is-now'), cells: [p.name, p.title] }))))),
+      card('Warm-up and stretching',
+        h('p', { class: 'note', text: 'Each day\u2019s routines also appear under the warm-up and stretching steps of that day\u2019s session.' }),
+        PLAN.days.filter((d) => d.warmup).map((d) => details(`plan-routine-${d.key}`, `${d.name} – ${d.title}`,
+          h('h3', { class: 'section-sub', text: 'Dynamic warm-up (before weights)' }),
+          table(['Exercise', 'Duration / reps'], d.warmup, [1]),
+          h('h3', { class: 'section-sub', text: 'Post-workout stretching' }),
+          table(['Stretch', 'Duration'], d.stretch, [1]))),
+        PLAN.days.filter((d) => d.notes).map((d) => details(`plan-routine-${d.key}`, `${d.name} – ${d.title}`,
+          d.notesIntro && h('p', { class: 'note', text: d.notesIntro }),
+          list(d.notes)))),
       card('Daily workout structure',
         h('ol', { class: 'list' }, PLAN.structure.map((x) => h('li', { text: `${x.title}: ${x.dose}.` }))),
         list(PLAN.structureNotes),
