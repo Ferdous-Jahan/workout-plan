@@ -48,22 +48,21 @@ This is a flexible target, not a requirement. Waist reduction, muscle developmen
 
 1. Dynamic warm-up: 2–3 minutes.
 2. Weight training: 40–50 minutes.
-3. Treadmill jogging: 15 minutes.
+3. Incline walking: 18 minutes at 10–12% incline, 4.5–5.5 km/h.
 4. Stretching: 3–5 minutes.
 
 All cardio comes after weight training.
 
-On leg days, skip the jog and do incline walking only: 10 minutes.
+Goal: 90 minutes of post-workout incline walking a week, about 18 minutes per session.
 
-### Treadmill Routine
+### Incline Walk (After Weights)
 
-| Duration | Speed |
+| Setting | Target |
 |---|---|
-| 3 minutes | 5 km/h |
-| 10 minutes | 8–9 km/h |
-| 2 minutes | 5 km/h |
-
-Keep the treadmill flat initially.
+| Incline | 10–12% |
+| Speed | 4.5–5.5 km/h |
+| Duration | 18 minutes per session |
+| Weekly goal | 90 minutes |
 
 ---
 
@@ -261,19 +260,19 @@ Optional:
 
 | Day | Cardio |
 |---|---|
-| Monday | 15-minute treadmill jog after weights |
-| Tuesday | 15-minute treadmill jog after weights |
-| Wednesday | 10-minute incline walk after weights |
-| Thursday | 15-minute treadmill jog after weights |
-| Friday | 10-minute incline walk after weights |
+| Monday | 18-minute incline walk after weights |
+| Tuesday | 18-minute incline walk after weights |
+| Wednesday | 18-minute incline walk after weights |
+| Thursday | 18-minute incline walk after weights |
+| Friday | 18-minute incline walk after weights |
 | Saturday | 30–40 minutes brisk walking or cycling |
 | Sunday | Rest |
 
 ### Cardio Guidelines
 
-- Maintain your comfortable 8–9 km/h jogging pace.
+- Walk at 10–12% incline and 4.5–5.5 km/h.
+- Aim for 90 minutes of post-workout incline walking a week.
 - Don't chase speed increases.
-- Gradually introduce incline walking at 2–4%.
 - Reduce cardio if it negatively affects your leg workouts.
 - Aim for 8,000–10,000 daily steps.
 

@@ -325,7 +325,7 @@
   .ex { counter-increment: ex; }
   .ex + .ex { border-top: 1px solid var(--line); }
 
-  .ex label, .ex-link {
+  .ex > label, .ex-link {
     display: grid;
     grid-template-columns: 32px 1fr auto;
     align-items: center;
@@ -339,7 +339,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  .ex input, .tick input {
+  .ex > label > input, .tick input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
@@ -385,7 +385,7 @@
   .ex-target { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
   .ex-right { font-size: 14px; font-weight: 600; white-space: nowrap; }
 
-  .ex input:checked ~ .ex-main .ex-name {
+  .ex > label > input:checked ~ .ex-main .ex-name {
     opacity: 0.5;
     text-decoration: line-through;
     text-decoration-color: var(--accent);
@@ -526,7 +526,6 @@
 
   /* Stat tiles */
   .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .tile {
     padding: 14px 14px 12px;
@@ -684,6 +683,10 @@
   .more { margin-top: 12px; border-top: 1px solid var(--line); }
   .more summary { padding: 12px 0 4px; font-weight: 600; font-size: 15px; cursor: pointer; }
   .section-sub { margin-top: 16px; }
+
+  .cardio-log { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; margin: -8px 0 12px 46px; }
+  .cardio-log .field { flex: 0 0 140px; }
+  .cardio-log .small { flex: 1 1 140px; padding-bottom: 12px; }
 
   /* Read-only breakdown under a session step */
   .routine { margin: -8px 0 12px 46px; }
@@ -856,7 +859,6 @@
     .wrap { padding: 0 12px; }
     .card, .day { padding: 20px 16px 16px; }
     .xc { padding: 14px 12px; }
-    .tiles.three .tile { padding: 12px 10px 10px; }
     .tile-value { font-size: 22px; }
   }
 
@@ -943,22 +945,20 @@
     structure: [
       { id: 'warm', title: 'Dynamic warm-up', dose: '2–3 minutes' },
       { id: 'weights', title: 'Weight training', dose: '40–50 minutes' },
-      { id: 'jog', title: 'Treadmill jogging', dose: '15 minutes' },
+      { id: 'incline', title: 'Incline walking', dose: '18 minutes at 10–12% incline, 4.5–5.5 km/h' },
       { id: 'stretch', title: 'Stretching', dose: '3–5 minutes' },
     ],
-    // Leg days swap the jog for this step.
-    legCardio: { id: 'incline', title: 'Incline walking', dose: '10 minutes' },
     structureNotes: [
       'All cardio comes after weight training.',
-      'On leg days, skip the jog and do incline walking only: 10 minutes.',
+      'Goal: 90 minutes of post-workout incline walking a week, about 18 minutes per session.',
     ],
-    treadmill: [
-      ['3 minutes', '5 km/h'],
-      ['10 minutes', '8–9 km/h'],
-      ['2 minutes', '5 km/h'],
-    ],
-    treadmillNotes: [
-      'Keep the treadmill flat initially.',
+    // Post-workout cardio: an incline walk after every gym session, tracked in minutes.
+    cardio: { perSession: 18, weeklyGoal: 90 },
+    inclineWalk: [
+      ['Incline', '10–12%'],
+      ['Speed', '4.5–5.5 km/h'],
+      ['Duration', '18 minutes per session'],
+      ['Weekly goal', '90 minutes'],
     ],
     days: [
       {
@@ -976,7 +976,7 @@
           ['Overhead triceps stretch', '20–30 sec each arm'],
           ['Cross-body shoulder stretch', '20–30 sec each arm'],
         ],
-        cardio: '15-minute treadmill jog after weights',
+        cardio: '18-minute incline walk after weights',
         exercises: [
           E('chest-press', 'Chest press machine', 3, 10, 12, true),
           E('incline-press-machine', 'Incline chest press machine', 3, 10, 12, true),
@@ -1002,7 +1002,7 @@
           ['Biceps wall stretch', '20–30 sec each arm'],
           ['Cat-cow', '8–10 slow reps'],
         ],
-        cardio: '15-minute treadmill jog after weights',
+        cardio: '18-minute incline walk after weights',
         exercises: [
           E('lat-pulldown', 'Lat pulldown', 3, 10, 12, true),
           E('cable-row', 'Seated cable row', 3, 10, 12, true),
@@ -1013,7 +1013,7 @@
         ],
       },
       {
-        key: 'wed', name: 'Wednesday', short: 'Wed', type: 'gym', title: 'Legs + Abs', leg: true,
+        key: 'wed', name: 'Wednesday', short: 'Wed', type: 'gym', title: 'Legs + Abs',
         focus: 'Strong legs, core stability and abdominal strength.',
         warmup: [
           ['Leg swings', '10 each leg'],
@@ -1028,7 +1028,7 @@
           ['Calf stretch', '20–30 sec each leg'],
           ['Gentle cobra stretch', '15–20 sec'],
         ],
-        cardio: '10-minute incline walk after weights',
+        cardio: '18-minute incline walk after weights',
         exercises: [
           E('leg-press', 'Leg press', 3, 10, 12, true),
           E('leg-ext', 'Leg extension', 3, 12, 12),
@@ -1055,7 +1055,7 @@
           ['Overhead shoulder and triceps stretch', '20–30 sec each arm'],
           ['Child’s pose', '30 sec'],
         ],
-        cardio: '15-minute treadmill jog after weights',
+        cardio: '18-minute incline walk after weights',
         exercises: [
           E('shoulder-press', 'Shoulder press machine', 3, 10, 12, true),
           E('lateral-raise', 'Lateral raise machine', 3, 12, 15),
@@ -1065,7 +1065,7 @@
         ],
       },
       {
-        key: 'fri', name: 'Friday', short: 'Fri', type: 'gym', title: 'Legs + Arms + Abs', leg: true,
+        key: 'fri', name: 'Friday', short: 'Fri', type: 'gym', title: 'Legs + Arms + Abs',
         focus: 'Balanced lower-body development, arms and core.',
         warmup: [
           ['Leg swings', '10 each leg'],
@@ -1081,7 +1081,7 @@
           ['Overhead triceps stretch', '20–30 sec each arm'],
           ['Biceps wall stretch', '20–30 sec each arm'],
         ],
-        cardio: '10-minute incline walk after weights',
+        cardio: '18-minute incline walk after weights',
         exercises: [
           E('hack-squat', 'Hack squat or leg press', 3, 10, 12, true),
           E('lying-curl', 'Lying leg curl', 3, 12, 12),
@@ -1123,9 +1123,9 @@
       'Start with manageable weights and learn the machines properly.',
     ],
     cardioGuidelines: [
-      'Maintain your comfortable 8–9 km/h jogging pace.',
+      'Walk at 10–12% incline and 4.5–5.5 km/h.',
+      'Aim for 90 minutes of post-workout incline walking a week.',
       'Don’t chase speed increases.',
-      'Gradually introduce incline walking at 2–4%.',
       'Reduce cardio if it negatively affects your leg workouts.',
       'Aim for 8,000–10,000 daily steps.',
     ],
@@ -1218,7 +1218,7 @@
 
   const PLAN_WEEKS = 26
   const PLAN_DAYS = PLAN_WEEKS * 7
-  const FLOW_IDS = ['jog', 'warm', 'incline', 'stretch', 'recovery']
+  const FLOW_IDS = ['warm', 'incline', 'stretch', 'recovery']
   const HABIT_IDS = PLAN.habits.map((x) => x.id)
   const DAY_KEYS = PLAN.days.map((p) => p.key)
   const THEMES = ['auto', 'light', 'dark']
@@ -1230,7 +1230,7 @@
     { id: 'arm', label: 'Upper arm', unit: 'in', min: 6, max: 32 },
   ]
   const cmToIn = (cm) => Math.round((cm / 2.54) * 100) / 100
-  const LIMIT = { w: [0, 500], reps: [0, 200], sec: [0, 3600] }
+  const LIMIT = { w: [0, 500], reps: [0, 200], sec: [0, 3600], min: [0, 300] }
   const MILESTONE_IDS = new Set(PLAN.months.flatMap((m) => m.items.map((x) => x.id)))
   const CRITERIA_IDS = new Set(PLAN.criteria.map((x) => x.id))
 
@@ -1348,12 +1348,12 @@
   /* ---------- State ---------- */
 
   const STORAGE_KEY = 'lean-plan-v1'
-  const blank = () => ({ v: 3, startDate: null, theme: 'auto', days: {}, body: [], milestones: {}, criteria: {} })
+  const blank = () => ({ v: 4, startDate: null, theme: 'auto', days: {}, body: [], milestones: {}, criteria: {} })
 
   // Rebuilds a clean state from untrusted input (localStorage or a backup file).
   // Unknown keys are dropped. With strict on, a wrong value rejects the whole file.
   function sanitize(raw, strict) {
-    if (!isObj(raw) || ![1, 2, 3].includes(raw.v)) throw new Error('This file is not a backup from this tracker.')
+    if (!isObj(raw) || ![1, 2, 3, 4].includes(raw.v)) throw new Error('This file is not a backup from this tracker.')
     const fail = (msg) => { if (strict) throw new Error(msg) }
     const num = (v, [min, max], what) => {
       if (v === null || v === undefined) return null
@@ -1394,8 +1394,19 @@
           if (!isDateKey(key) || !isObj(src)) { fail('The day log contains an invalid date.'); continue }
           const day = {
             habits: flags(src.habits, (k) => HABIT_IDS.includes(k), 'A daily checklist'),
-            flow: flags(src.flow, (k) => FLOW_IDS.includes(k), 'A session checklist'),
+            flow: flags(src.flow, (k) => FLOW_IDS.includes(k) || (raw.v < 4 && k === 'jog'), 'A session checklist'),
             sets: {},
+          }
+          const minutes = num(src.cardioMin, LIMIT.min, 'A cardio time')
+          if (minutes != null) day.cardioMin = minutes
+          if (raw.v < 4) {
+            // Before version 4 the cardio after weights was a 15-minute jog ("jog") or a
+            // 10-minute incline walk ("incline"). Both become the incline walk, with those minutes.
+            const jog = day.flow.jog === true
+            const walk = day.flow.incline === true
+            delete day.flow.jog
+            if (jog) day.flow.incline = true
+            if ((jog || walk) && day.cardioMin === undefined) day.cardioMin = (jog ? 15 : 0) + (walk ? 10 : 0)
           }
           if (src.session !== undefined) {
             if (DAY_KEYS.includes(src.session)) day.session = src.session
@@ -1553,7 +1564,7 @@
     if (workoutDone(key)) return 'done'
     if (p.type === 'gym') {
       const flow = state.days[key]?.flow || {}
-      if (setCounts(key).done > 0 || flowSteps(p).some((x) => flow[x.id])) return 'part'
+      if (setCounts(key).done > 0 || PLAN.structure.some((x) => flow[x.id])) return 'part'
     }
     return ''
   }
@@ -1814,8 +1825,6 @@
       strip)
   }
 
-  // The day's session in order. Leg days swap the jog for an incline walk.
-  const flowSteps = (p) => PLAN.structure.map((step) => (step.id === 'jog' && p.leg ? PLAN.legCardio : step))
 
   // The breakdown shown under a session step. Read-only: only the step itself is ticked.
   function routine(key, stepId) {
@@ -1847,13 +1856,48 @@
         const day = ensureDay(key)
         day.flow[step.id] = v
         if (step.id === 'recovery') delete day.habits.workout
+        if (step.id === 'incline' && v && day.cardioMin == null) day.cardioMin = PLAN.cardio.perSession
         save()
         render()
       },
     })
-    const more = routine(key, step.id)
+    const more = step.id === 'incline' ? cardioLog(key) : routine(key, step.id)
     if (more) row.append(more)
     return row
+  }
+
+  // Minutes walked, saved as typed. Ticking the step without minutes records the planned 18.
+  function cardioLog(key) {
+    const saved = state.days[key]?.cardioMin
+    const input = h('input', {
+      type: 'text', inputmode: 'decimal', autocomplete: 'off', enterkeyhint: 'done',
+      value: saved == null ? '' : fmt(saved), placeholder: String(PLAN.cardio.perSession),
+      'aria-label': 'Minutes of incline walking', dataset: { fk: 'cardio-min' },
+      oninput: () => {
+        const text = input.value.trim()
+        const n = text === '' ? null : parseNum(text)
+        const ok = text === '' || (n != null && n >= LIMIT.min[0] && n <= LIMIT.min[1])
+        input.setAttribute('aria-invalid', String(!ok))
+        if (!ok) return
+        const day = ensureDay(key)
+        if (n == null) delete day.cardioMin
+        else day.cardioMin = n
+        save()
+        paintCardio()
+      },
+      onkeydown: (e) => {
+        if (e.key !== 'Enter') return
+        e.preventDefault()
+        const day = ensureDay(key)
+        if (input.getAttribute('aria-invalid') === 'true' || !(day.cardioMin > 0)) return
+        day.flow.incline = true
+        save()
+        render('cardio-min')
+      },
+    })
+    return h('div', { class: 'cardio-log' },
+      h('label', { class: 'field' }, h('span', { text: 'Minutes walked' }), h('span', { class: 'num-field' }, input, h('span', { text: 'min' }))),
+      h('p', { class: 'small', text: cardioDayLine(key), dataset: { cardioWeek: key } }))
   }
 
   function dayHead(key, count, unit) {
@@ -1902,7 +1946,7 @@
         sessionPicker(key))
     }
     const c = setCounts(key)
-    const steps = flowSteps(p)
+    const steps = PLAN.structure
     const flow = state.days[key]?.flow || {}
     const allSets = c.done === c.total
     const done = steps.filter((x) => (x.id === 'weights' ? allSets : flow[x.id])).length
@@ -1968,8 +2012,10 @@
       h('div', { class: 'tile-label', text: label }),
       h('div', { class: 'tile-value' }, value, unit && h('small', { text: ` ${unit}` })),
       sub && h('div', { class: 'tile-sub', text: sub }))
-    const stats = h('section', { class: 'tiles three', 'aria-label': 'Session totals' },
+    const today = todayKey()
+    const stats = h('section', { class: 'tiles', 'aria-label': 'Session totals' },
       tile('This week', String(st.week), `/ ${st.weekPlanned}`, 'gym sessions'),
+      tile('Cardio', h('span', { text: fmt(cardioWeek(today)), dataset: { cardioWeek: today, cardioKind: 'value' } }), `/ ${PLAN.cardio.weeklyGoal} min`, 'incline walking this week'),
       tile('Streak', String(st.streak), null, `${plural(st.streak, 'session')} in a row`),
       tile('Completed', String(st.total), null, `${plural(st.total, 'session')} so far`))
 
@@ -2090,10 +2136,44 @@
 
   const rulesCard = () => card('Weight training rules', list(PLAN.rules))
 
+  // Minutes of post-workout incline walking in the Monday–Sunday week containing a date.
+  // Only ticked walks on gym-session days count; Saturday's recovery walk does not.
+  function cardioWeek(key) {
+    const mon = mondayOf(fromKey(key))
+    let min = 0
+    for (let i = 0; i < 7; i++) {
+      const k = toKey(addDays(mon, i))
+      const day = state.days[k]
+      if (day?.flow?.incline && dayPlan(k).type === 'gym') min += day.cardioMin ?? 0
+    }
+    return Math.round(min * 10) / 10
+  }
+
+  function cardioLine(min) {
+    const goal = PLAN.cardio.weeklyGoal
+    return `This week: ${fmt(min)} of ${goal} min · ${min >= goal ? 'goal reached' : `${fmt(goal - min)} to go`}`
+  }
+
+  // The weekly line under a day's walk, with a prompt if minutes are typed but not ticked.
+  function cardioDayLine(key) {
+    const day = state.days[key]
+    const pending = day?.cardioMin > 0 && !day.flow?.incline ? ` · tick the walk to count these ${fmt(day.cardioMin)} min` : ''
+    return cardioLine(cardioWeek(key)) + pending
+  }
+
+  // Updates every weekly cardio figure on the page in place, so typing keeps focus.
+  function paintCardio() {
+    for (const el of root.querySelectorAll('[data-cardio-week]')) {
+      const key = el.dataset.cardioWeek
+      el.textContent = el.dataset.cardioKind === 'value' ? fmt(cardioWeek(key)) : cardioDayLine(key)
+    }
+  }
+
   function dayHasLog(key) {
     const day = state.days[key]
     if (!day) return false
     return Boolean(day.session)
+      || day.cardioMin != null
       || Object.keys(day.habits || {}).length > 0
       || Object.values(day.flow || {}).some(Boolean)
       || Object.values(day.sets || {}).some((list) => list.some(hasNumbers))
@@ -2126,7 +2206,7 @@
     if (p.type !== 'gym') return [...head, sessionCard(key), p.type === 'recovery' && card('Cardio guidelines', list(PLAN.cardioGuidelines)), clearDayButton(key)]
 
     const c = setCounts(key)
-    const steps = flowSteps(p)
+    const steps = PLAN.structure
     const step = (id) => flowRow(key, steps.find((x) => x.id === id))
     return [...head, h('div', { class: cx('daywrap', p.key) },
       h('section', { class: 'day' },
@@ -2140,11 +2220,8 @@
       h('ol', { class: 'xlist', 'aria-label': 'Weight training' }, p.exercises.map((ex) => exerciseCard(key, ex))),
       h('section', { class: 'card' },
         h('h2', { text: 'After weights' }),
-        h('p', { class: 'note', text: `Cardio today: ${p.cardio}.` }),
-        h('ul', { class: 'exercises plain' }, step(p.leg ? PLAN.legCardio.id : 'jog'), step('stretch')),
-        p.leg
-          ? details('cardio-guide', 'Cardio guidelines', list(PLAN.cardioGuidelines))
-          : details('treadmill', 'Treadmill routine', table(['Duration', 'Speed'], PLAN.treadmill, [1]), list(PLAN.treadmillNotes))),
+        h('ul', { class: 'exercises plain' }, step('incline'), step('stretch')),
+        details('cardio-guide', 'Cardio guidelines', list(PLAN.cardioGuidelines))),
       clearDayButton(key),
       rulesCard())]
   }
@@ -2335,7 +2412,7 @@
         cell.addEventListener('blur', hideTip)
         cells.push({ cell, key, inPlan })
       }
-      if (started) weekRows.push([`Week ${w + 1}`, fmtShort.format(addDays(firstMon, w * 7)), `${sessions} / ${weekPlanned}`, walk ? 'Yes' : '–'])
+      if (started) weekRows.push([`Week ${w + 1}`, fmtShort.format(addDays(firstMon, w * 7)), `${sessions} / ${weekPlanned}`, `${fmt(cardioWeek(toKey(addDays(firstMon, w * 7))))} / ${PLAN.cardio.weeklyGoal} min`, walk ? 'Yes' : '–'])
     }
 
     // One tab stop for the whole grid; arrow keys move between days.
@@ -2368,7 +2445,7 @@
         h('li', null, h('i', { class: 'l1' }), 'Partly logged'),
         h('li', null, h('i', { class: 'l2' }), 'Completed'),
         h('li', null, h('i', { class: 'future' }), 'Upcoming')),
-      weekRows.length ? details('weeks', 'Show as table', table(['Week', 'From', 'Gym sessions', 'Recovery walk'], weekRows, [2])) : null)
+      weekRows.length ? details('weeks', 'Show as table', table(['Week', 'From', 'Gym sessions', 'Cardio', 'Recovery walk'], weekRows, [2, 3])) : null)
   }
 
   /* ---------- Progress ---------- */
@@ -2653,9 +2730,8 @@
       card('Daily workout structure',
         h('ol', { class: 'list' }, PLAN.structure.map((x) => h('li', { text: `${x.title}: ${x.dose}.` }))),
         list(PLAN.structureNotes),
-        h('h3', { text: 'Treadmill routine', style: { marginTop: '16px' } }),
-        table(['Duration', 'Speed'], PLAN.treadmill, [1]),
-        list(PLAN.treadmillNotes)),
+        h('h3', { text: 'Incline walk (after weights)', style: { marginTop: '16px' } }),
+        table(['Setting', 'Target'], PLAN.inclineWalk, [1])),
       rulesCard(),
 
       section('cardio', card('Cardio programme',
