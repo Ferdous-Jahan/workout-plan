@@ -946,7 +946,6 @@
       { id: 'warm', title: 'Dynamic warm-up', dose: '2–3 minutes' },
       { id: 'weights', title: 'Weight training', dose: '40–50 minutes' },
       { id: 'incline', title: 'Incline walking', dose: '18 minutes at 10–12% incline, 4.5–5.5 km/h' },
-      { id: 'stretch', title: 'Stretching', dose: '3–5 minutes' },
     ],
     structureNotes: [
       'All cardio comes after weight training.',
@@ -971,11 +970,6 @@
           ['Wall push-ups', '10 reps'],
           ['Light chest press machine', '1 easy set'],
         ],
-        stretch: [
-          ['Doorway chest stretch', '30 sec'],
-          ['Overhead triceps stretch', '20–30 sec each arm'],
-          ['Cross-body shoulder stretch', '20–30 sec each arm'],
-        ],
         cardio: '18-minute incline walk after weights',
         exercises: [
           E('chest-press', 'Chest press machine', 3, 10, 12, true),
@@ -996,12 +990,6 @@
           ['Cat-cow', '8 reps'],
           ['Light lat pulldown', '1 easy set'],
         ],
-        stretch: [
-          ['Child’s pose', '30 sec'],
-          ['Overhead lat stretch', '20–30 sec each side'],
-          ['Biceps wall stretch', '20–30 sec each arm'],
-          ['Cat-cow', '8–10 slow reps'],
-        ],
         cardio: '18-minute incline walk after weights',
         exercises: [
           E('lat-pulldown', 'Lat pulldown', 3, 10, 12, true),
@@ -1021,12 +1009,6 @@
           ['Bodyweight squats', '12 reps'],
           ['Reverse lunges', '6 each leg'],
           ['Calf raises', '15 reps'],
-        ],
-        stretch: [
-          ['Quadriceps stretch', '20–30 sec each leg'],
-          ['Hamstring stretch', '20–30 sec each leg'],
-          ['Calf stretch', '20–30 sec each leg'],
-          ['Gentle cobra stretch', '15–20 sec'],
         ],
         cardio: '18-minute incline walk after weights',
         exercises: [
@@ -1049,12 +1031,6 @@
           ['Shoulder blade squeezes', '12 reps'],
           ['Light shoulder press', '1 easy set'],
         ],
-        stretch: [
-          ['Doorway chest stretch', '30 sec'],
-          ['Cross-body shoulder stretch', '20–30 sec each arm'],
-          ['Overhead shoulder and triceps stretch', '20–30 sec each arm'],
-          ['Child’s pose', '30 sec'],
-        ],
         cardio: '18-minute incline walk after weights',
         exercises: [
           E('shoulder-press', 'Shoulder press machine', 3, 10, 12, true),
@@ -1073,13 +1049,6 @@
           ['Reverse lunges', '6 each leg'],
           ['Arm circles', '20 sec each direction'],
           ['Light leg press', '1 easy set'],
-        ],
-        stretch: [
-          ['Quadriceps stretch', '20–30 sec each leg'],
-          ['Hamstring stretch', '20–30 sec each leg'],
-          ['Calf stretch', '20–30 sec each leg'],
-          ['Overhead triceps stretch', '20–30 sec each arm'],
-          ['Biceps wall stretch', '20–30 sec each arm'],
         ],
         cardio: '18-minute incline walk after weights',
         exercises: [
@@ -1218,7 +1187,7 @@
 
   const PLAN_WEEKS = 26
   const PLAN_DAYS = PLAN_WEEKS * 7
-  const FLOW_IDS = ['warm', 'incline', 'stretch', 'recovery']
+  const FLOW_IDS = ['warm', 'incline', 'recovery']
   const HABIT_IDS = PLAN.habits.map((x) => x.id)
   const DAY_KEYS = PLAN.days.map((p) => p.key)
   const THEMES = ['auto', 'light', 'dark']
@@ -1830,12 +1799,10 @@
   function routine(key, stepId) {
     const p = dayPlan(key)
     const open = (id) => ({ class: 'routine', open: Boolean(ui.open[id]), ontoggle: (e) => { ui.open[id] = e.target.open } })
-    const rows = stepId === 'warm' ? p.warmup : stepId === 'stretch' ? p.stretch : null
-    if (rows) {
-      const id = `routine-${stepId}`
-      return h('details', open(id),
-        h('summary', { dataset: { fk: id }, text: stepId === 'warm' ? `${rows.length} warm-up exercises` : `${rows.length} stretches` }),
-        h('ul', { class: 'routine-list' }, rows.map(([name, dose]) => h('li', null, h('span', { text: name }), h('span', { class: 'routine-dose', text: dose })))))
+    if (stepId === 'warm' && p.warmup) {
+      return h('details', open('routine-warm'),
+        h('summary', { dataset: { fk: 'routine-warm' }, text: `${p.warmup.length} warm-up exercises` }),
+        h('ul', { class: 'routine-list' }, p.warmup.map(([name, dose]) => h('li', null, h('span', { text: name }), h('span', { class: 'routine-dose', text: dose })))))
     }
     if (stepId === 'recovery' && p.notes) {
       return h('details', open('routine-recovery'),
@@ -2220,7 +2187,7 @@
       h('ol', { class: 'xlist', 'aria-label': 'Weight training' }, p.exercises.map((ex) => exerciseCard(key, ex))),
       h('section', { class: 'card' },
         h('h2', { text: 'After weights' }),
-        h('ul', { class: 'exercises plain' }, step('incline'), step('stretch')),
+        h('ul', { class: 'exercises plain' }, step('incline')),
         details('cardio-guide', 'Cardio guidelines', list(PLAN.cardioGuidelines))),
       clearDayButton(key),
       rulesCard())]
@@ -2717,13 +2684,11 @@
 
       section('schedule', card('Weekly gym schedule',
         table(['Day', 'Workout'], PLAN.days.map((p, i) => ({ cls: cx(p.key, i === todayIdx && 'is-now'), cells: [p.name, p.title] }))))),
-      card('Warm-up and stretching',
-        h('p', { class: 'note', text: 'Each day\u2019s routines also appear under the warm-up and stretching steps of that day\u2019s session.' }),
+      card('Warm-ups and rest days',
+        h('p', { class: 'note', text: 'Each gym day\u2019s warm-up also appears under the warm-up step of that day\u2019s session.' }),
         PLAN.days.filter((d) => d.warmup).map((d) => details(`plan-routine-${d.key}`, `${d.name} – ${d.title}`,
           h('h3', { class: 'section-sub', text: 'Dynamic warm-up (before weights)' }),
-          table(['Exercise', 'Duration / reps'], d.warmup, [1]),
-          h('h3', { class: 'section-sub', text: 'Post-workout stretching' }),
-          table(['Stretch', 'Duration'], d.stretch, [1]))),
+          table(['Exercise', 'Duration / reps'], d.warmup, [1]))),
         PLAN.days.filter((d) => d.notes).map((d) => details(`plan-routine-${d.key}`, `${d.name} – ${d.title}`,
           d.notesIntro && h('p', { class: 'note', text: d.notesIntro }),
           list(d.notes)))),

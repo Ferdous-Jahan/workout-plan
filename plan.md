@@ -49,7 +49,6 @@ This is a flexible target, not a requirement. Waist reduction, muscle developmen
 1. Dynamic warm-up: 2–3 minutes.
 2. Weight training: 40–50 minutes.
 3. Incline walking: 18 minutes at 10–12% incline, 4.5–5.5 km/h.
-4. Stretching: 3–5 minutes.
 
 All cardio comes after weight training.
 
@@ -91,14 +90,6 @@ Goal: 90 minutes of post-workout incline walking a week, about 18 minutes per se
 | Wall push-ups | 10 reps |
 | Light chest press machine | 1 easy set |
 
-### Post-Workout Stretching
-
-| Stretch | Duration |
-|---|---:|
-| Doorway chest stretch | 30 sec |
-| Overhead triceps stretch | 20–30 sec each arm |
-| Cross-body shoulder stretch | 20–30 sec each arm |
-
 ## TUESDAY – BACK + BICEPS
 
 | Exercise | Sets | Repetitions |
@@ -121,15 +112,6 @@ Goal: 90 minutes of post-workout incline walking a week, about 18 minutes per se
 | Shoulder blade squeezes | 12 reps |
 | Cat-cow | 8 reps |
 | Light lat pulldown | 1 easy set |
-
-### Post-Workout Stretching
-
-| Stretch | Duration |
-|---|---:|
-| Child's pose | 30 sec |
-| Overhead lat stretch | 20–30 sec each side |
-| Biceps wall stretch | 20–30 sec each arm |
-| Cat-cow | 8–10 slow reps |
 
 ## WEDNESDAY – LEGS + ABS
 
@@ -155,15 +137,6 @@ Goal: 90 minutes of post-workout incline walking a week, about 18 minutes per se
 | Reverse lunges | 6 each leg |
 | Calf raises | 15 reps |
 
-### Post-Workout Stretching
-
-| Stretch | Duration |
-|---|---:|
-| Quadriceps stretch | 20–30 sec each leg |
-| Hamstring stretch | 20–30 sec each leg |
-| Calf stretch | 20–30 sec each leg |
-| Gentle cobra stretch | 15–20 sec |
-
 ## THURSDAY – SHOULDERS + CHEST
 
 | Exercise | Sets | Repetitions |
@@ -185,15 +158,6 @@ Goal: 90 minutes of post-workout incline walking a week, about 18 minutes per se
 | Wall slides | 10 reps |
 | Shoulder blade squeezes | 12 reps |
 | Light shoulder press | 1 easy set |
-
-### Post-Workout Stretching
-
-| Stretch | Duration |
-|---|---:|
-| Doorway chest stretch | 30 sec |
-| Cross-body shoulder stretch | 20–30 sec each arm |
-| Overhead shoulder and triceps stretch | 20–30 sec each arm |
-| Child's pose | 30 sec |
 
 ## FRIDAY – LEGS + ARMS + ABS
 
@@ -219,16 +183,6 @@ Goal: 90 minutes of post-workout incline walking a week, about 18 minutes per se
 | Reverse lunges | 6 each leg |
 | Arm circles | 20 sec each direction |
 | Light leg press | 1 easy set |
-
-### Post-Workout Stretching
-
-| Stretch | Duration |
-|---|---:|
-| Quadriceps stretch | 20–30 sec each leg |
-| Hamstring stretch | 20–30 sec each leg |
-| Calf stretch | 20–30 sec each leg |
-| Overhead triceps stretch | 20–30 sec each arm |
-| Biceps wall stretch | 20–30 sec each arm |
 
 ## SATURDAY – ACTIVE RECOVERY
 
